@@ -76,6 +76,5 @@ prompt.json         # task definitions: function name, signature, description
 
 ## Important limitations
 
-- **Generated code is executed on your machine.** It runs in a separate subprocess inside a temporary folder with a 5-second timeout, but this is **not a security sandbox**. The static checks look for common bugs, not malicious code. Run it in a container or virtual machine if you use untrusted prompts.
+- **Generated code is executed on your machine.** It runs in a separate subprocess inside a temporary folder with a 5-second timeout per test, but this is **not a security sandbox**. The static checks look for common bugs, not malicious code. Run it in a container or virtual machine if you use untrusted prompts.
 - **The tests are also written by an LLM**, so a high grade means the code agrees with the model's tests, not that it is proven correct.
-- Known issue: line numbers reported by `safety_checker.py` can be inaccurate (see the TODO in `main.py`).
