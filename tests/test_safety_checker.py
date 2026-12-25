@@ -359,3 +359,91 @@ def test_multiple_issues_in_one_function():
         "Mutable list argument in function definition at line: 2",
         "Infinite loop at line 3",
     }
+
+
+# --- valid loops that must not be reported -------------------------------------
+
+@pytest.mark.parametrize("statement", ["yield 1", "x = yield", "yield from items"])
+def test_generator_loop_is_not_infinite(statement):
+    assert check(f"""
+        def f(items):
+            while True:
+                {statement}
+    """) == []
+
+
+def test_yield_in_nested_function_does_not_count():
+    assert check("""
+        while True:
+            def g():
+                yield 1
+    """) == ["Infinite loop at line 2"]
+
+
+@pytest.mark.parametrize("loop", ["for x in items:", "while x < 3:"])
+def test_break_in_a_nested_loops_else_exits_the_outer_loop(loop):
+    assert check(f"""
+        def f(items, x):
+            while True:
+                {loop}
+                    x += 1
+                else:
+                    break
+    """) == []
+
+
+def test_break_deeper_inside_a_nested_loops_else():
+    assert check("""
+        def f(items, done):
+            while True:
+                for x in items:
+                    pass
+                else:
+                    if done:
+                        break
+    """) == []
+
+
+def test_break_in_a_loop_inside_a_loops_else_does_not_exit_the_outer_loop():
+    assert check("""
+        while True:
+            for x in a:
+                pass
+            else:
+                for y in b:
+                    break
+    """) == ["Infinite loop at line 2"]
+
+
+@pytest.mark.parametrize("condition, call", [
+    ("h", "heappop(h)"),
+    ("h", "heapq.heappop(h)"),
+    ("h", "process(items=h)"),
+    ("not h", "fill(h)"),
+    ("h and k", "consume(h)"),
+    ("self.h", "heapq.heappop(self.h)"),
+    ("self.h", "drain(self)"),
+    ("h[0]", "consume(h)"),
+])
+def test_container_passed_to_a_function_may_be_modified(condition, call):
+    assert check(f"""
+        while {condition}:
+            {call}
+    """) == []
+
+
+@pytest.mark.parametrize("condition, call", [
+    ("h", "print(h)"),           # can't modify it
+    ("h", "str(h)"),
+    ("i < n", "out.append(i)"),  # a forgotten i += 1: passing a number can't change it
+    ("i < n", "process(i)"),
+    ("i != n", "process(i)"),
+    ("h", "process(other)"),
+    ("h", "process(h + extra)"),
+])
+def test_passing_an_argument_does_not_hide_an_infinite_loop(condition, call):
+    errors = check(f"""
+        while {condition}:
+            {call}
+    """)
+    assert len(errors) == 1 and "Possible infinite loop" in errors[0]

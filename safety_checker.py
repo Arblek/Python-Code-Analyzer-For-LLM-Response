@@ -4,6 +4,13 @@ import ast
 SCOPE_NODES = (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda, ast.ClassDef)
 LOOP_NODES = (ast.For, ast.AsyncFor, ast.While)
 TERMINATORS = (ast.Break, ast.Return, ast.Raise, ast.Continue)
+# A generator hands control back at each yield, so it can loop forever safely
+LOOP_EXITS = (ast.Return, ast.Raise, ast.Yield, ast.YieldFrom)
+# Builtins that can't modify what they are given
+READ_ONLY_BUILTINS = frozenset(
+    "abs all any bool callable chr dict enumerate float format frozenset getattr hasattr hash id int "
+    "isinstance issubclass len list max min ord print range repr reversed round set sorted str sum "
+    "tuple type".split())
 
 
 class VisitNodesSafety(ast.NodeVisitor):
@@ -25,6 +32,11 @@ class VisitNodesSafety(ast.NodeVisitor):
                 # result every iteration, so we can only judge pure conditions.
                 condition_vars = self._names_in(node.test)
                 modified_vars = self._modified_variables(node)
+                # A container passed to a function may be emptied by it (heappop(h)). Only
+                # for truth tests like `while h`: in `i < n` it's a number, which can't be.
+                passed_vars = self._passed_to_functions(node)
+                modified_vars |= {name for name in self._truth_tested(node.test)
+                                  if self._is_modified(name, passed_vars)}
                 if not any(self._is_modified(name, modified_vars) for name in condition_vars):
                     self.errors.append(
                         f"Possible infinite loop at line {node.lineno}: "
@@ -46,20 +58,47 @@ class VisitNodesSafety(ast.NodeVisitor):
     visit_AsyncFunctionDef = visit_FunctionDef
 
     def _loop_has_exit(self, loop: ast.While):
-        # return/raise anywhere in the loop exits it, but a break only exits the
-        # loop it belongs to, so breaks inside nested loops don't count.
+        # return/raise/yield anywhere in the loop exits it, but a break only exits the
+        # loop it belongs to, so breaks inside nested loops don't count. A nested
+        # loop's `else` is outside that loop, so a break there does count.
         stack = [(statement, False) for statement in loop.body]
         while stack:
             node, in_nested_loop = stack.pop()
-            if isinstance(node, (ast.Return, ast.Raise)):
+            if isinstance(node, LOOP_EXITS):
                 return True
             if isinstance(node, ast.Break) and not in_nested_loop:
                 return True
             if isinstance(node, SCOPE_NODES):
                 continue
-            nested = in_nested_loop or isinstance(node, LOOP_NODES)
-            stack.extend((child, nested) for child in ast.iter_child_nodes(node))
+            for field, value in ast.iter_fields(node):
+                nested = in_nested_loop or (isinstance(node, LOOP_NODES) and field != "orelse")
+                children = value if isinstance(value, list) else [value]
+                stack.extend((child, nested) for child in children if isinstance(child, ast.AST))
         return False
+
+    def _truth_tested(self, test):
+        """The variables a condition tests for truth, as in `while h and not done`."""
+        if isinstance(test, ast.BoolOp):
+            return set().union(*(self._truth_tested(value) for value in test.values))
+        if isinstance(test, ast.UnaryOp) and isinstance(test.op, ast.Not):
+            return self._truth_tested(test.operand)
+        if isinstance(test, ast.Subscript):
+            return self._truth_tested(test.value)
+        if isinstance(test, (ast.Name, ast.Attribute)):
+            return self._names_in(test)
+        return set()
+
+    def _passed_to_functions(self, node):
+        passed = set()
+        for call in ast.walk(node):
+            if not isinstance(call, ast.Call):
+                continue
+            if isinstance(call.func, ast.Name) and call.func.id in READ_ONLY_BUILTINS:
+                continue
+            for argument in call.args + [keyword.value for keyword in call.keywords]:
+                if isinstance(argument, (ast.Name, ast.Attribute)):
+                    passed |= self._names_in(argument)
+        return passed
 
     def _contains_call(self, node):
         return any(isinstance(n, ast.Call) for n in ast.walk(node))
