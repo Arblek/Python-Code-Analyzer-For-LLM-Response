@@ -1,0 +1,3196 @@
+[
+  {
+    "func": "factorial",
+    "signature": "factorial(n)",
+    "description": "returns n factorial for a non-negative integer n, and raises ValueError if n is negative",
+    "code": "def factorial(n):\n    if not isinstance(n, int):\n        raise ValueError('Input must be an integer')\n    if n < 0:\n        raise ValueError('Input must be non-negative')\n    result = 1\n    current = 2\n    while current <= n:\n        result *= current\n        current += 1\n    return result",
+    "tests": [
+      {
+        "func": "factorial",
+        "args": [
+          0
+        ],
+        "expected": 1
+      },
+      {
+        "func": "factorial",
+        "args": [
+          1
+        ],
+        "expected": 1
+      },
+      {
+        "func": "factorial",
+        "args": [
+          2
+        ],
+        "expected": 2
+      },
+      {
+        "func": "factorial",
+        "args": [
+          3
+        ],
+        "expected": 6
+      },
+      {
+        "func": "factorial",
+        "args": [
+          4
+        ],
+        "expected": 24
+      },
+      {
+        "func": "factorial",
+        "args": [
+          5
+        ],
+        "expected": 120
+      },
+      {
+        "func": "factorial",
+        "args": [
+          10
+        ],
+        "expected": 3628800
+      },
+      {
+        "func": "factorial",
+        "args": [
+          -1
+        ],
+        "raises": "ValueError"
+      },
+      {
+        "func": "factorial",
+        "args": [
+          -5
+        ],
+        "raises": "ValueError"
+      },
+      {
+        "func": "factorial",
+        "args": [
+          -100
+        ],
+        "raises": "ValueError"
+      }
+    ],
+    "bugs": [
+      {
+        "code": "def factorial(n):\n    if not isinstance(n, int):\n        raise ValueError('Input must be an integer')\n    if n < 0:\n        raise ValueError('Input must be non-negative')\n    result = 1\n    current = 2\n    while current > n:\n        result *= current\n        current += 1\n    return result",
+        "lines": [
+          8
+        ],
+        "change": "`<=` changed to `>`",
+        "failure": "Error: Timeout after 5s. Test ran: {'func': 'factorial', 'args': [0], 'expected': 1}"
+      },
+      {
+        "code": "def factorial(n):\n    if not isinstance(n, int):\n        raise ValueError('Input must be an integer')\n    if n < 0:\n        raise ValueError('Input must be non-negative')\n    result = 1\n    current = 2\n    while current <= n:\n        result *= current\n        current -= 1\n    return result",
+        "lines": [
+          10
+        ],
+        "change": "`+=` changed to `-=`",
+        "failure": "Error: Timeout after 5s. Test ran: {'func': 'factorial', 'args': [2], 'expected': 2}"
+      },
+      {
+        "code": "def factorial(n):\n    if not isinstance(n, int):\n        raise ValueError('Input must be an integer')\n    if n < 0:\n        raise ValueError('Input must be non-negative')\n    result = 1\n    current = 2\n    while current <= n:\n        result //= current\n        current += 1\n    return result",
+        "lines": [
+          9
+        ],
+        "change": "`*=` changed to `//=`",
+        "failure": "Failed: Expected 2, but got 0. Test ran: {'func': 'factorial', 'args': [2], 'expected': 2}"
+      },
+      {
+        "code": "def factorial(n):\n    if not isinstance(n, int):\n        raise ValueError('Input must be an integer')\n    if n < 0:\n        raise ValueError('Input must be non-negative')\n    result = 0\n    current = 2\n    while current <= n:\n        result *= current\n        current += 1\n    return result",
+        "lines": [
+          6
+        ],
+        "change": "`1` changed to `0`",
+        "failure": "Failed: Expected 1, but got 0. Test ran: {'func': 'factorial', 'args': [0], 'expected': 1}"
+      },
+      {
+        "code": "def factorial(n):\n    if not isinstance(n, int):\n        raise ValueError('Input must be an integer')\n    if n < 1:\n        raise ValueError('Input must be non-negative')\n    result = 1\n    current = 2\n    while current <= n:\n        result *= current\n        current += 1\n    return result",
+        "lines": [
+          4
+        ],
+        "change": "`0` changed to `1`",
+        "failure": "Error: ValueError. Test ran: {'func': 'factorial', 'args': [0], 'expected': 1}"
+      },
+      {
+        "code": "def factorial(n):\n    if isinstance(n, int):\n        raise ValueError('Input must be an integer')\n    if n < 0:\n        raise ValueError('Input must be non-negative')\n    result = 1\n    current = 2\n    while current <= n:\n        result *= current\n        current += 1\n    return result",
+        "lines": [
+          2
+        ],
+        "change": "`not` removed",
+        "failure": "Error: ValueError. Test ran: {'func': 'factorial', 'args': [0], 'expected': 1}"
+      },
+      {
+        "code": "def factorial(n):\n    if not isinstance(n, int):\n        raise ValueError('Input must be an integer')\n    if n <= 0:\n        raise ValueError('Input must be non-negative')\n    result = 1\n    current = 2\n    while current <= n:\n        result *= current\n        current += 1\n    return result",
+        "lines": [
+          4
+        ],
+        "change": "`<` changed to `<=`",
+        "failure": "Error: ValueError. Test ran: {'func': 'factorial', 'args': [0], 'expected': 1}"
+      },
+      {
+        "code": "def factorial(n):\n    if not isinstance(n, int):\n        raise ValueError('Input must be an integer')\n    if n < 0:\n        raise ValueError('Input must be non-negative')\n    result = 1\n    current = 2\n    while current < n:\n        result *= current\n        current += 1\n    return result",
+        "lines": [
+          8
+        ],
+        "change": "`<=` changed to `<`",
+        "failure": "Failed: Expected 2, but got 1. Test ran: {'func': 'factorial', 'args': [2], 'expected': 2}"
+      },
+      {
+        "code": "def factorial(n):\n    if not isinstance(n, int):\n        raise ValueError('Input must be an integer')\n    if n < 0:\n        raise ValueError('Input must be non-negative')\n    result = 2\n    current = 2\n    while current <= n:\n        result *= current\n        current += 1\n    return result",
+        "lines": [
+          6
+        ],
+        "change": "`1` changed to `2`",
+        "failure": "Failed: Expected 1, but got 2. Test ran: {'func': 'factorial', 'args': [0], 'expected': 1}"
+      },
+      {
+        "code": "def factorial(n):\n    if not isinstance(n, int):\n        raise ValueError('Input must be an integer')\n    if n >= 0:\n        raise ValueError('Input must be non-negative')\n    result = 1\n    current = 2\n    while current <= n:\n        result *= current\n        current += 1\n    return result",
+        "lines": [
+          4
+        ],
+        "change": "`<` changed to `>=`",
+        "failure": "Error: ValueError. Test ran: {'func': 'factorial', 'args': [0], 'expected': 1}"
+      },
+      {
+        "code": "def factorial(n):\n    if not isinstance(n, int):\n        raise ValueError('Input must be an integer')\n    if n < -1:\n        raise ValueError('Input must be non-negative')\n    result = 1\n    current = 2\n    while current <= n:\n        result *= current\n        current += 1\n    return result",
+        "lines": [
+          4
+        ],
+        "change": "`0` changed to `-1`",
+        "failure": "Failed: Expected ValueError, but got nothing. Test ran: {'func': 'factorial', 'args': [-1], 'raises': 'ValueError'}"
+      },
+      {
+        "code": "def factorial(n):\n    if not isinstance(n, int):\n        raise ValueError('Input must be an integer')\n    if n < 0:\n        raise ValueError('Input must be non-negative')\n    result = 1\n    current = 3\n    while current <= n:\n        result *= current\n        current += 1\n    return result",
+        "lines": [
+          7
+        ],
+        "change": "`2` changed to `3`",
+        "failure": "Failed: Expected 2, but got 1. Test ran: {'func': 'factorial', 'args': [2], 'expected': 2}"
+      },
+      {
+        "code": "def factorial(n):\n    if not isinstance(n, int):\n        raise ValueError('Input must be an integer')\n    if n < 0:\n        raise ValueError('Input must be non-negative')\n    result = 1\n    current = 2\n    while current <= n:\n        result *= current\n        current += 2\n    return result",
+        "lines": [
+          10
+        ],
+        "change": "`1` changed to `2`",
+        "failure": "Failed: Expected 6, but got 2. Test ran: {'func': 'factorial', 'args': [3], 'expected': 6}"
+      }
+    ],
+    "bugs_for": "2684e220a357c51af47a60f59b1cb49675491d5d55daffec272657d65fd95631"
+  },
+  {
+    "func": "fizzbuzz",
+    "signature": "fizzbuzz(n)",
+    "description": "returns 'Fizz' if n is divisible by 3, 'Buzz' if divisible by 5, 'FizzBuzz' if divisible by both, otherwise n as a string",
+    "code": "def fizzbuzz(n):\n    if n % 3 == 0 and n % 5 == 0:\n        return 'FizzBuzz'\n    elif n % 3 == 0:\n        return 'Fizz'\n    elif n % 5 == 0:\n        return 'Buzz'\n    else:\n        return str(n)",
+    "tests": [
+      {
+        "func": "fizzbuzz",
+        "args": [
+          1
+        ],
+        "expected": "1"
+      },
+      {
+        "func": "fizzbuzz",
+        "args": [
+          2
+        ],
+        "expected": "2"
+      },
+      {
+        "func": "fizzbuzz",
+        "args": [
+          3
+        ],
+        "expected": "Fizz"
+      },
+      {
+        "func": "fizzbuzz",
+        "args": [
+          5
+        ],
+        "expected": "Buzz"
+      },
+      {
+        "func": "fizzbuzz",
+        "args": [
+          15
+        ],
+        "expected": "FizzBuzz"
+      },
+      {
+        "func": "fizzbuzz",
+        "args": [
+          6
+        ],
+        "expected": "Fizz"
+      },
+      {
+        "func": "fizzbuzz",
+        "args": [
+          10
+        ],
+        "expected": "Buzz"
+      },
+      {
+        "func": "fizzbuzz",
+        "args": [
+          30
+        ],
+        "expected": "FizzBuzz"
+      },
+      {
+        "func": "fizzbuzz",
+        "args": [
+          0
+        ],
+        "expected": "FizzBuzz"
+      },
+      {
+        "func": "fizzbuzz",
+        "args": [
+          -3
+        ],
+        "expected": "Fizz"
+      },
+      {
+        "func": "fizzbuzz",
+        "args": [
+          -5
+        ],
+        "expected": "Buzz"
+      },
+      {
+        "func": "fizzbuzz",
+        "args": [
+          -15
+        ],
+        "expected": "FizzBuzz"
+      },
+      {
+        "func": "fizzbuzz",
+        "args": [
+          -1
+        ],
+        "expected": "-1"
+      }
+    ],
+    "bugs": [
+      {
+        "code": "def fizzbuzz(n):\n    if n % 4 == 0 and n % 5 == 0:\n        return 'FizzBuzz'\n    elif n % 3 == 0:\n        return 'Fizz'\n    elif n % 5 == 0:\n        return 'Buzz'\n    else:\n        return str(n)",
+        "lines": [
+          2
+        ],
+        "change": "`3` changed to `4`",
+        "failure": "Failed: Expected FizzBuzz, but got Fizz. Test ran: {'func': 'fizzbuzz', 'args': [15], 'expected': 'FizzBuzz'}"
+      },
+      {
+        "code": "def fizzbuzz(n):\n    if n % 3 == 0 or n % 5 == 0:\n        return 'FizzBuzz'\n    elif n % 3 == 0:\n        return 'Fizz'\n    elif n % 5 == 0:\n        return 'Buzz'\n    else:\n        return str(n)",
+        "lines": [
+          2
+        ],
+        "change": "`and` changed to `or`",
+        "failure": "Failed: Expected Fizz, but got FizzBuzz. Test ran: {'func': 'fizzbuzz', 'args': [3], 'expected': 'Fizz'}"
+      },
+      {
+        "code": "def fizzbuzz(n):\n    if n % 3 == 0 and n % 5 == 0:\n        return 'FizzBuzz'\n    elif n % 3 == 0:\n        return 'Fizz'\n    elif n % 6 == 0:\n        return 'Buzz'\n    else:\n        return str(n)",
+        "lines": [
+          6
+        ],
+        "change": "`5` changed to `6`",
+        "failure": "Failed: Expected Buzz, but got 5. Test ran: {'func': 'fizzbuzz', 'args': [5], 'expected': 'Buzz'}"
+      },
+      {
+        "code": "def fizzbuzz(n):\n    if n % 3 == 0 and n % 5 == 0:\n        return 'FizzBuzz'\n    elif n % 4 == 0:\n        return 'Fizz'\n    elif n % 5 == 0:\n        return 'Buzz'\n    else:\n        return str(n)",
+        "lines": [
+          4
+        ],
+        "change": "`3` changed to `4`",
+        "failure": "Failed: Expected Fizz, but got 3. Test ran: {'func': 'fizzbuzz', 'args': [3], 'expected': 'Fizz'}"
+      },
+      {
+        "code": "def fizzbuzz(n):\n    if n % 3 == -1 and n % 5 == 0:\n        return 'FizzBuzz'\n    elif n % 3 == 0:\n        return 'Fizz'\n    elif n % 5 == 0:\n        return 'Buzz'\n    else:\n        return str(n)",
+        "lines": [
+          2
+        ],
+        "change": "`0` changed to `-1`",
+        "failure": "Failed: Expected FizzBuzz, but got Fizz. Test ran: {'func': 'fizzbuzz', 'args': [15], 'expected': 'FizzBuzz'}"
+      },
+      {
+        "code": "def fizzbuzz(n):\n    if n % 3 == 1 and n % 5 == 0:\n        return 'FizzBuzz'\n    elif n % 3 == 0:\n        return 'Fizz'\n    elif n % 5 == 0:\n        return 'Buzz'\n    else:\n        return str(n)",
+        "lines": [
+          2
+        ],
+        "change": "`0` changed to `1`",
+        "failure": "Failed: Expected FizzBuzz, but got Fizz. Test ran: {'func': 'fizzbuzz', 'args': [15], 'expected': 'FizzBuzz'}"
+      },
+      {
+        "code": "def fizzbuzz(n):\n    if n % 3 == 0 and n // 5 == 0:\n        return 'FizzBuzz'\n    elif n % 3 == 0:\n        return 'Fizz'\n    elif n % 5 == 0:\n        return 'Buzz'\n    else:\n        return str(n)",
+        "lines": [
+          2
+        ],
+        "change": "`%` changed to `//`",
+        "failure": "Failed: Expected Fizz, but got FizzBuzz. Test ran: {'func': 'fizzbuzz', 'args': [3], 'expected': 'Fizz'}"
+      },
+      {
+        "code": "def fizzbuzz(n):\n    if n % 3 == 0 and n % 5 == 0:\n        return 'FizzBuzz'\n    elif n // 3 == 0:\n        return 'Fizz'\n    elif n % 5 == 0:\n        return 'Buzz'\n    else:\n        return str(n)",
+        "lines": [
+          4
+        ],
+        "change": "`%` changed to `//`",
+        "failure": "Failed: Expected 1, but got Fizz. Test ran: {'func': 'fizzbuzz', 'args': [1], 'expected': '1'}"
+      },
+      {
+        "code": "def fizzbuzz(n):\n    if n % 3 == 0 and n % 5 == 0:\n        return 'FizzBuzz'\n    elif n % 3 == 0:\n        return 'Fizz'\n    elif n % 5 == -1:\n        return 'Buzz'\n    else:\n        return str(n)",
+        "lines": [
+          6
+        ],
+        "change": "`0` changed to `-1`",
+        "failure": "Failed: Expected Buzz, but got 5. Test ran: {'func': 'fizzbuzz', 'args': [5], 'expected': 'Buzz'}"
+      },
+      {
+        "code": "def fizzbuzz(n):\n    if n % 3 == 0 and n % 5 == 0:\n        return 'FizzBuzz'\n    elif n % 3 == 0:\n        return 'Fizz'\n    elif n // 5 == 0:\n        return 'Buzz'\n    else:\n        return str(n)",
+        "lines": [
+          6
+        ],
+        "change": "`%` changed to `//`",
+        "failure": "Failed: Expected 1, but got Buzz. Test ran: {'func': 'fizzbuzz', 'args': [1], 'expected': '1'}"
+      },
+      {
+        "code": "def fizzbuzz(n):\n    if n // 3 == 0 and n % 5 == 0:\n        return 'FizzBuzz'\n    elif n % 3 == 0:\n        return 'Fizz'\n    elif n % 5 == 0:\n        return 'Buzz'\n    else:\n        return str(n)",
+        "lines": [
+          2
+        ],
+        "change": "`%` changed to `//`",
+        "failure": "Failed: Expected FizzBuzz, but got Fizz. Test ran: {'func': 'fizzbuzz', 'args': [15], 'expected': 'FizzBuzz'}"
+      },
+      {
+        "code": "def fizzbuzz(n):\n    if n % 3 == 0 and n % 5 != 0:\n        return 'FizzBuzz'\n    elif n % 3 == 0:\n        return 'Fizz'\n    elif n % 5 == 0:\n        return 'Buzz'\n    else:\n        return str(n)",
+        "lines": [
+          2
+        ],
+        "change": "`==` changed to `!=`",
+        "failure": "Failed: Expected Fizz, but got FizzBuzz. Test ran: {'func': 'fizzbuzz', 'args': [3], 'expected': 'Fizz'}"
+      },
+      {
+        "code": "def fizzbuzz(n):\n    if n % 3 == 0 and n % 5 == 0:\n        return 'FizzBuzz'\n    elif n % 3 == 0:\n        return 'Fizz'\n    elif n % 5 == 1:\n        return 'Buzz'\n    else:\n        return str(n)",
+        "lines": [
+          6
+        ],
+        "change": "`0` changed to `1`",
+        "failure": "Failed: Expected 1, but got Buzz. Test ran: {'func': 'fizzbuzz', 'args': [1], 'expected': '1'}"
+      },
+      {
+        "code": "def fizzbuzz(n):\n    if n % 3 == 0 and n % 5 == 0:\n        return 'FizzBuzz'\n    elif n % 3 != 0:\n        return 'Fizz'\n    elif n % 5 == 0:\n        return 'Buzz'\n    else:\n        return str(n)",
+        "lines": [
+          4
+        ],
+        "change": "`==` changed to `!=`",
+        "failure": "Failed: Expected 1, but got Fizz. Test ran: {'func': 'fizzbuzz', 'args': [1], 'expected': '1'}"
+      },
+      {
+        "code": "def fizzbuzz(n):\n    if n % 3 == 0 and n % 4 == 0:\n        return 'FizzBuzz'\n    elif n % 3 == 0:\n        return 'Fizz'\n    elif n % 5 == 0:\n        return 'Buzz'\n    else:\n        return str(n)",
+        "lines": [
+          2
+        ],
+        "change": "`5` changed to `4`",
+        "failure": "Failed: Expected FizzBuzz, but got Fizz. Test ran: {'func': 'fizzbuzz', 'args': [15], 'expected': 'FizzBuzz'}"
+      },
+      {
+        "code": "def fizzbuzz(n):\n    if n % 3 == 0 and n % 5 == 0:\n        return 'FizzBuzz'\n    elif n % 3 == 1:\n        return 'Fizz'\n    elif n % 5 == 0:\n        return 'Buzz'\n    else:\n        return str(n)",
+        "lines": [
+          4
+        ],
+        "change": "`0` changed to `1`",
+        "failure": "Failed: Expected 1, but got Fizz. Test ran: {'func': 'fizzbuzz', 'args': [1], 'expected': '1'}"
+      },
+      {
+        "code": "def fizzbuzz(n):\n    if n % 3 == 0 and n % 5 == 0:\n        return 'FizzBuzz'\n    elif n % 2 == 0:\n        return 'Fizz'\n    elif n % 5 == 0:\n        return 'Buzz'\n    else:\n        return str(n)",
+        "lines": [
+          4
+        ],
+        "change": "`3` changed to `2`",
+        "failure": "Failed: Expected 2, but got Fizz. Test ran: {'func': 'fizzbuzz', 'args': [2], 'expected': '2'}"
+      },
+      {
+        "code": "def fizzbuzz(n):\n    if n % 3 == 0 and n % 5 == -1:\n        return 'FizzBuzz'\n    elif n % 3 == 0:\n        return 'Fizz'\n    elif n % 5 == 0:\n        return 'Buzz'\n    else:\n        return str(n)",
+        "lines": [
+          2
+        ],
+        "change": "`0` changed to `-1`",
+        "failure": "Failed: Expected FizzBuzz, but got Fizz. Test ran: {'func': 'fizzbuzz', 'args': [15], 'expected': 'FizzBuzz'}"
+      },
+      {
+        "code": "def fizzbuzz(n):\n    if n % 3 == 0 and n % 5 == 0:\n        return 'FizzBuzz'\n    elif n % 3 == 0:\n        return 'Fizz'\n    elif n % 4 == 0:\n        return 'Buzz'\n    else:\n        return str(n)",
+        "lines": [
+          6
+        ],
+        "change": "`5` changed to `4`",
+        "failure": "Failed: Expected Buzz, but got 5. Test ran: {'func': 'fizzbuzz', 'args': [5], 'expected': 'Buzz'}"
+      },
+      {
+        "code": "def fizzbuzz(n):\n    if n % 2 == 0 and n % 5 == 0:\n        return 'FizzBuzz'\n    elif n % 3 == 0:\n        return 'Fizz'\n    elif n % 5 == 0:\n        return 'Buzz'\n    else:\n        return str(n)",
+        "lines": [
+          2
+        ],
+        "change": "`3` changed to `2`",
+        "failure": "Failed: Expected FizzBuzz, but got Fizz. Test ran: {'func': 'fizzbuzz', 'args': [15], 'expected': 'FizzBuzz'}"
+      },
+      {
+        "code": "def fizzbuzz(n):\n    if n % 3 == 0 and n % 6 == 0:\n        return 'FizzBuzz'\n    elif n % 3 == 0:\n        return 'Fizz'\n    elif n % 5 == 0:\n        return 'Buzz'\n    else:\n        return str(n)",
+        "lines": [
+          2
+        ],
+        "change": "`5` changed to `6`",
+        "failure": "Failed: Expected FizzBuzz, but got Fizz. Test ran: {'func': 'fizzbuzz', 'args': [15], 'expected': 'FizzBuzz'}"
+      },
+      {
+        "code": "def fizzbuzz(n):\n    if n % 3 == 0 and n % 5 == 1:\n        return 'FizzBuzz'\n    elif n % 3 == 0:\n        return 'Fizz'\n    elif n % 5 == 0:\n        return 'Buzz'\n    else:\n        return str(n)",
+        "lines": [
+          2
+        ],
+        "change": "`0` changed to `1`",
+        "failure": "Failed: Expected FizzBuzz, but got Fizz. Test ran: {'func': 'fizzbuzz', 'args': [15], 'expected': 'FizzBuzz'}"
+      },
+      {
+        "code": "def fizzbuzz(n):\n    if n % 3 != 0 and n % 5 == 0:\n        return 'FizzBuzz'\n    elif n % 3 == 0:\n        return 'Fizz'\n    elif n % 5 == 0:\n        return 'Buzz'\n    else:\n        return str(n)",
+        "lines": [
+          2
+        ],
+        "change": "`==` changed to `!=`",
+        "failure": "Failed: Expected Buzz, but got FizzBuzz. Test ran: {'func': 'fizzbuzz', 'args': [5], 'expected': 'Buzz'}"
+      },
+      {
+        "code": "def fizzbuzz(n):\n    if n % 3 == 0 and n % 5 == 0:\n        return 'FizzBuzz'\n    elif n % 3 == 0:\n        return 'Fizz'\n    elif n % 5 != 0:\n        return 'Buzz'\n    else:\n        return str(n)",
+        "lines": [
+          6
+        ],
+        "change": "`==` changed to `!=`",
+        "failure": "Failed: Expected 1, but got Buzz. Test ran: {'func': 'fizzbuzz', 'args': [1], 'expected': '1'}"
+      },
+      {
+        "code": "def fizzbuzz(n):\n    if n % 3 == 0 and n % 5 == 0:\n        return 'FizzBuzz'\n    elif n % 3 == -1:\n        return 'Fizz'\n    elif n % 5 == 0:\n        return 'Buzz'\n    else:\n        return str(n)",
+        "lines": [
+          4
+        ],
+        "change": "`0` changed to `-1`",
+        "failure": "Failed: Expected Fizz, but got 3. Test ran: {'func': 'fizzbuzz', 'args': [3], 'expected': 'Fizz'}"
+      }
+    ],
+    "bugs_for": "417ece116cfcd35946a1b80e546a8901f21c47606c1e67ca8695e2ceced20758"
+  },
+  {
+    "func": "second_largest",
+    "signature": "second_largest(nums)",
+    "description": "returns the second largest distinct value in a list of numbers, and raises ValueError if there are fewer than two distinct values",
+    "code": "def second_largest(nums):\n    unique_nums = []\n    for num in nums:\n        if num not in unique_nums:\n            unique_nums.append(num)\n    if len(unique_nums) < 2:\n        raise ValueError('Fewer than two distinct values')\n    unique_nums.sort(reverse=True)\n    return unique_nums[1]",
+    "tests": [
+      {
+        "func": "second_largest",
+        "args": [
+          [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        "expected": 4
+      },
+      {
+        "func": "second_largest",
+        "args": [
+          [
+            5,
+            4,
+            3,
+            2,
+            1
+          ]
+        ],
+        "expected": 4
+      },
+      {
+        "func": "second_largest",
+        "args": [
+          [
+            10,
+            20,
+            20,
+            5,
+            3
+          ]
+        ],
+        "expected": 10
+      },
+      {
+        "func": "second_largest",
+        "args": [
+          [
+            -1,
+            -5,
+            -3,
+            -2
+          ]
+        ],
+        "expected": -2
+      },
+      {
+        "func": "second_largest",
+        "args": [
+          [
+            0,
+            -1,
+            1
+          ]
+        ],
+        "expected": 0
+      },
+      {
+        "func": "second_largest",
+        "args": [
+          [
+            7,
+            7,
+            7,
+            6
+          ]
+        ],
+        "expected": 6
+      },
+      {
+        "func": "second_largest",
+        "args": [
+          [
+            42
+          ]
+        ],
+        "raises": "ValueError"
+      },
+      {
+        "func": "second_largest",
+        "args": [
+          []
+        ],
+        "raises": "ValueError"
+      },
+      {
+        "func": "second_largest",
+        "args": [
+          [
+            99,
+            99,
+            99
+          ]
+        ],
+        "raises": "ValueError"
+      },
+      {
+        "func": "second_largest",
+        "args": [
+          [
+            -5,
+            -5
+          ]
+        ],
+        "raises": "ValueError"
+      },
+      {
+        "func": "second_largest",
+        "args": [
+          [
+            1.5,
+            2.7,
+            2.7,
+            0.5
+          ]
+        ],
+        "expected": 1.5
+      }
+    ],
+    "bugs": [
+      {
+        "code": "def second_largest(nums):\n    unique_nums = []\n    for num in nums:\n        if num not in unique_nums:\n            unique_nums.append(num)\n    if len(unique_nums) < 1:\n        raise ValueError('Fewer than two distinct values')\n    unique_nums.sort(reverse=True)\n    return unique_nums[1]",
+        "lines": [
+          6
+        ],
+        "change": "`2` changed to `1`",
+        "failure": "Failed: Expected ValueError, but got IndexError. Test ran: {'func': 'second_largest', 'args': [[42]], 'raises': 'ValueError'}"
+      },
+      {
+        "code": "def second_largest(nums):\n    unique_nums = []\n    for num in nums:\n        if num not in unique_nums:\n            unique_nums.append(num)\n    if len(unique_nums) <= 2:\n        raise ValueError('Fewer than two distinct values')\n    unique_nums.sort(reverse=True)\n    return unique_nums[1]",
+        "lines": [
+          6
+        ],
+        "change": "`<` changed to `<=`",
+        "failure": "Error: ValueError. Test ran: {'func': 'second_largest', 'args': [[7, 7, 7, 6]], 'expected': 6}"
+      },
+      {
+        "code": "def second_largest(nums):\n    unique_nums = []\n    for num in nums:\n        if num not in unique_nums:\n            unique_nums.append(num)\n    if len(unique_nums) < 2:\n        raise ValueError('Fewer than two distinct values')\n    unique_nums.sort(reverse=True)\n    return unique_nums[2]",
+        "lines": [
+          9
+        ],
+        "change": "`1` changed to `2`",
+        "failure": "Failed: Expected 4, but got 3. Test ran: {'func': 'second_largest', 'args': [[1, 2, 3, 4, 5]], 'expected': 4}"
+      },
+      {
+        "code": "def second_largest(nums):\n    unique_nums = []\n    for num in nums:\n        if num in unique_nums:\n            unique_nums.append(num)\n    if len(unique_nums) < 2:\n        raise ValueError('Fewer than two distinct values')\n    unique_nums.sort(reverse=True)\n    return unique_nums[1]",
+        "lines": [
+          4
+        ],
+        "change": "`not in` changed to `in`",
+        "failure": "Error: ValueError. Test ran: {'func': 'second_largest', 'args': [[1, 2, 3, 4, 5]], 'expected': 4}"
+      },
+      {
+        "code": "def second_largest(nums):\n    unique_nums = []\n    for num in nums:\n        if num not in unique_nums:\n            unique_nums.append(num)\n    if len(unique_nums) >= 2:\n        raise ValueError('Fewer than two distinct values')\n    unique_nums.sort(reverse=True)\n    return unique_nums[1]",
+        "lines": [
+          6
+        ],
+        "change": "`<` changed to `>=`",
+        "failure": "Error: ValueError. Test ran: {'func': 'second_largest', 'args': [[1, 2, 3, 4, 5]], 'expected': 4}"
+      },
+      {
+        "code": "def second_largest(nums):\n    unique_nums = []\n    for num in nums:\n        if num not in unique_nums:\n            unique_nums.append(num)\n    if len(unique_nums) < 3:\n        raise ValueError('Fewer than two distinct values')\n    unique_nums.sort(reverse=True)\n    return unique_nums[1]",
+        "lines": [
+          6
+        ],
+        "change": "`2` changed to `3`",
+        "failure": "Error: ValueError. Test ran: {'func': 'second_largest', 'args': [[7, 7, 7, 6]], 'expected': 6}"
+      },
+      {
+        "code": "def second_largest(nums):\n    unique_nums = []\n    for num in nums:\n        if num not in unique_nums:\n            unique_nums.append(num)\n    if len(unique_nums) < 2:\n        raise ValueError('Fewer than two distinct values')\n    unique_nums.sort(reverse=False)\n    return unique_nums[1]",
+        "lines": [
+          8
+        ],
+        "change": "`True` changed to `False`",
+        "failure": "Failed: Expected 4, but got 2. Test ran: {'func': 'second_largest', 'args': [[1, 2, 3, 4, 5]], 'expected': 4}"
+      },
+      {
+        "code": "def second_largest(nums):\n    unique_nums = []\n    for num in nums:\n        if num not in unique_nums:\n            unique_nums.append(num)\n    if len(unique_nums) < 2:\n        raise ValueError('Fewer than two distinct values')\n    unique_nums.sort(reverse=True)\n    return unique_nums[0]",
+        "lines": [
+          9
+        ],
+        "change": "`1` changed to `0`",
+        "failure": "Failed: Expected 4, but got 5. Test ran: {'func': 'second_largest', 'args': [[1, 2, 3, 4, 5]], 'expected': 4}"
+      }
+    ],
+    "bugs_for": "8a484f2208bd307c8ee03b3c277a2640a3fd48269acff98d1afd07ac45be769e"
+  },
+  {
+    "func": "count_vowels",
+    "signature": "count_vowels(s)",
+    "description": "returns the number of vowels (a, e, i, o, u, case-insensitive) in the string s",
+    "code": "def count_vowels(s):\n    vowels = 'aeiouAEIOU'\n    count = 0\n    for char in s:\n        if char in vowels:\n            count += 1\n    return count",
+    "tests": [
+      {
+        "func": "count_vowels",
+        "args": [
+          ""
+        ],
+        "expected": 0
+      },
+      {
+        "func": "count_vowels",
+        "args": [
+          "hello"
+        ],
+        "expected": 2
+      },
+      {
+        "func": "count_vowels",
+        "args": [
+          "AEIOU"
+        ],
+        "expected": 5
+      },
+      {
+        "func": "count_vowels",
+        "args": [
+          "aeiouAEIOU"
+        ],
+        "expected": 10
+      },
+      {
+        "func": "count_vowels",
+        "args": [
+          "rhythm"
+        ],
+        "expected": 0
+      },
+      {
+        "func": "count_vowels",
+        "args": [
+          "Python Programming"
+        ],
+        "expected": 4
+      },
+      {
+        "func": "count_vowels",
+        "args": [
+          "12345!@#$"
+        ],
+        "expected": 0
+      },
+      {
+        "func": "count_vowels",
+        "args": [
+          "a"
+        ],
+        "expected": 1
+      },
+      {
+        "func": "count_vowels",
+        "args": [
+          "b"
+        ],
+        "expected": 0
+      },
+      {
+        "func": "count_vowels",
+        "args": [
+          "aeiou bcdfghjklmnpqrstvwxyz AEIOU"
+        ],
+        "expected": 10
+      }
+    ],
+    "bugs": [
+      {
+        "code": "def count_vowels(s):\n    vowels = 'aeiouAEIOU'\n    count = 0\n    for char in s:\n        if char in vowels:\n            count += 2\n    return count",
+        "lines": [
+          6
+        ],
+        "change": "`1` changed to `2`",
+        "failure": "Failed: Expected 2, but got 4. Test ran: {'func': 'count_vowels', 'args': ['hello'], 'expected': 2}"
+      },
+      {
+        "code": "def count_vowels(s):\n    vowels = 'aeiouAEIOU'\n    count = 0\n    for char in s:\n        if char not in vowels:\n            count += 1\n    return count",
+        "lines": [
+          5
+        ],
+        "change": "`in` changed to `not in`",
+        "failure": "Failed: Expected 2, but got 3. Test ran: {'func': 'count_vowels', 'args': ['hello'], 'expected': 2}"
+      },
+      {
+        "code": "def count_vowels(s):\n    vowels = 'aeiouAEIOU'\n    count = -1\n    for char in s:\n        if char in vowels:\n            count += 1\n    return count",
+        "lines": [
+          3
+        ],
+        "change": "`0` changed to `-1`",
+        "failure": "Failed: Expected 0, but got -1. Test ran: {'func': 'count_vowels', 'args': [''], 'expected': 0}"
+      },
+      {
+        "code": "def count_vowels(s):\n    vowels = 'aeiouAEIOU'\n    count = 1\n    for char in s:\n        if char in vowels:\n            count += 1\n    return count",
+        "lines": [
+          3
+        ],
+        "change": "`0` changed to `1`",
+        "failure": "Failed: Expected 0, but got 1. Test ran: {'func': 'count_vowels', 'args': [''], 'expected': 0}"
+      },
+      {
+        "code": "def count_vowels(s):\n    vowels = 'aeiouAEIOU'\n    count = 0\n    for char in s:\n        if char in vowels:\n            count -= 1\n    return count",
+        "lines": [
+          6
+        ],
+        "change": "`+=` changed to `-=`",
+        "failure": "Failed: Expected 2, but got -2. Test ran: {'func': 'count_vowels', 'args': ['hello'], 'expected': 2}"
+      }
+    ],
+    "bugs_for": "51179aa94d08641af4a8f1803035d64b5fb1f29e5ee21c15ff181a2b59342635"
+  },
+  {
+    "func": "remove_duplicates",
+    "signature": "remove_duplicates(items)",
+    "description": "returns a new list with duplicates removed, keeping the order of first appearance",
+    "code": "def remove_duplicates(items):\n    seen = []\n    result = []\n    for item in items:\n        if item not in seen:\n            seen.append(item)\n            result.append(item)\n    return result",
+    "tests": [
+      {
+        "func": "remove_duplicates",
+        "args": [
+          [
+            1,
+            2,
+            3,
+            2,
+            1
+          ]
+        ],
+        "expected": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "func": "remove_duplicates",
+        "args": [
+          []
+        ],
+        "expected": []
+      },
+      {
+        "func": "remove_duplicates",
+        "args": [
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "expected": [
+          1
+        ]
+      },
+      {
+        "func": "remove_duplicates",
+        "args": [
+          [
+            "a",
+            "b",
+            "a",
+            "c",
+            "b"
+          ]
+        ],
+        "expected": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      {
+        "func": "remove_duplicates",
+        "args": [
+          [
+            -1,
+            0,
+            -1,
+            2,
+            0
+          ]
+        ],
+        "expected": [
+          -1,
+          0,
+          2
+        ]
+      },
+      {
+        "func": "remove_duplicates",
+        "args": [
+          [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        "expected": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "func": "remove_duplicates",
+        "args": [
+          [
+            true,
+            false,
+            true,
+            false
+          ]
+        ],
+        "expected": [
+          true,
+          false
+        ]
+      },
+      {
+        "func": "remove_duplicates",
+        "args": [
+          [
+            1.5,
+            2.0,
+            1.5,
+            3.1
+          ]
+        ],
+        "expected": [
+          1.5,
+          2.0,
+          3.1
+        ]
+      },
+      {
+        "func": "remove_duplicates",
+        "args": [
+          [
+            "apple",
+            "banana",
+            "apple",
+            "cherry"
+          ]
+        ],
+        "expected": [
+          "apple",
+          "banana",
+          "cherry"
+        ]
+      },
+      {
+        "func": "remove_duplicates",
+        "args": [
+          [
+            null,
+            1,
+            null,
+            2
+          ]
+        ],
+        "expected": [
+          null,
+          1,
+          2
+        ]
+      },
+      {
+        "func": "remove_duplicates",
+        "args": [
+          [
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ]
+        ],
+        "expected": [
+          [
+            1
+          ]
+        ]
+      },
+      {
+        "func": "remove_duplicates",
+        "args": [
+          [
+            {
+              "a": 1
+            },
+            {
+              "a": 1
+            }
+          ]
+        ],
+        "expected": [
+          {
+            "a": 1
+          }
+        ]
+      },
+      {
+        "func": "remove_duplicates",
+        "args": [
+          [
+            3,
+            [
+              1
+            ],
+            3,
+            [
+              1
+            ]
+          ]
+        ],
+        "expected": [
+          3,
+          [
+            1
+          ]
+        ]
+      }
+    ],
+    "bugs": [
+      {
+        "code": "def remove_duplicates(items):\n    seen = []\n    result = []\n    for item in items:\n        if item in seen:\n            seen.append(item)\n            result.append(item)\n    return result",
+        "lines": [
+          5
+        ],
+        "change": "`not in` changed to `in`",
+        "failure": "Failed: Expected [1, 2, 3], but got []. Test ran: {'func': 'remove_duplicates', 'args': [[1, 2, 3, 2, 1]], 'expected': [1, 2, 3]}"
+      }
+    ],
+    "bugs_for": "1f2b0ffc88e159cc6b4d9d739059cb70da3e7558570644e4f2914b258788c2a0"
+  },
+  {
+    "func": "is_prime",
+    "signature": "is_prime(n)",
+    "description": "returns True if the integer n is a prime number, otherwise False; numbers below 2 are not prime",
+    "code": "def is_prime(n):\n    if n < 2:\n        return False\n    if n == 2:\n        return True\n    if n % 2 == 0:\n        return False\n    i = 3\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 2\n    return True",
+    "tests": [
+      {
+        "func": "is_prime",
+        "args": [
+          -5
+        ],
+        "expected": false
+      },
+      {
+        "func": "is_prime",
+        "args": [
+          -1
+        ],
+        "expected": false
+      },
+      {
+        "func": "is_prime",
+        "args": [
+          0
+        ],
+        "expected": false
+      },
+      {
+        "func": "is_prime",
+        "args": [
+          1
+        ],
+        "expected": false
+      },
+      {
+        "func": "is_prime",
+        "args": [
+          2
+        ],
+        "expected": true
+      },
+      {
+        "func": "is_prime",
+        "args": [
+          3
+        ],
+        "expected": true
+      },
+      {
+        "func": "is_prime",
+        "args": [
+          4
+        ],
+        "expected": false
+      },
+      {
+        "func": "is_prime",
+        "args": [
+          17
+        ],
+        "expected": true
+      },
+      {
+        "func": "is_prime",
+        "args": [
+          18
+        ],
+        "expected": false
+      },
+      {
+        "func": "is_prime",
+        "args": [
+          97
+        ],
+        "expected": true
+      },
+      {
+        "func": "is_prime",
+        "args": [
+          100
+        ],
+        "expected": false
+      }
+    ],
+    "bugs": [
+      {
+        "code": "def is_prime(n):\n    if n < 2:\n        return False\n    if n != 2:\n        return True\n    if n % 2 == 0:\n        return False\n    i = 3\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 2\n    return True",
+        "lines": [
+          4
+        ],
+        "change": "`==` changed to `!=`",
+        "failure": "Failed: Expected True, but got False. Test ran: {'func': 'is_prime', 'args': [2], 'expected': True}"
+      },
+      {
+        "code": "def is_prime(n):\n    if n < 3:\n        return False\n    if n == 2:\n        return True\n    if n % 2 == 0:\n        return False\n    i = 3\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 2\n    return True",
+        "lines": [
+          2
+        ],
+        "change": "`2` changed to `3`",
+        "failure": "Failed: Expected True, but got False. Test ran: {'func': 'is_prime', 'args': [2], 'expected': True}"
+      },
+      {
+        "code": "def is_prime(n):\n    if n < 2:\n        return False\n    if n == 2:\n        return True\n    if n % 2 == -1:\n        return False\n    i = 3\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 2\n    return True",
+        "lines": [
+          6
+        ],
+        "change": "`0` changed to `-1`",
+        "failure": "Failed: Expected False, but got True. Test ran: {'func': 'is_prime', 'args': [4], 'expected': False}"
+      },
+      {
+        "code": "def is_prime(n):\n    if n < 2:\n        return False\n    if n == 2:\n        return True\n    if n % 2 == 1:\n        return False\n    i = 3\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 2\n    return True",
+        "lines": [
+          6
+        ],
+        "change": "`0` changed to `1`",
+        "failure": "Failed: Expected True, but got False. Test ran: {'func': 'is_prime', 'args': [3], 'expected': True}"
+      },
+      {
+        "code": "def is_prime(n):\n    if n >= 2:\n        return False\n    if n == 2:\n        return True\n    if n % 2 == 0:\n        return False\n    i = 3\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 2\n    return True",
+        "lines": [
+          2
+        ],
+        "change": "`<` changed to `>=`",
+        "failure": "Failed: Expected False, but got True. Test ran: {'func': 'is_prime', 'args': [-5], 'expected': False}"
+      },
+      {
+        "code": "def is_prime(n):\n    if n < 2:\n        return False\n    if n == 1:\n        return True\n    if n % 2 == 0:\n        return False\n    i = 3\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 2\n    return True",
+        "lines": [
+          4
+        ],
+        "change": "`2` changed to `1`",
+        "failure": "Failed: Expected True, but got False. Test ran: {'func': 'is_prime', 'args': [2], 'expected': True}"
+      },
+      {
+        "code": "def is_prime(n):\n    if n < 2:\n        return False\n    if n == 2:\n        return True\n    if n % 2 == 0:\n        return False\n    i = 3\n    while i * i <= n:\n        if n % i != 0:\n            return False\n        i += 2\n    return True",
+        "lines": [
+          10
+        ],
+        "change": "`==` changed to `!=`",
+        "failure": "Failed: Expected True, but got False. Test ran: {'func': 'is_prime', 'args': [17], 'expected': True}"
+      },
+      {
+        "code": "def is_prime(n):\n    if n <= 2:\n        return False\n    if n == 2:\n        return True\n    if n % 2 == 0:\n        return False\n    i = 3\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 2\n    return True",
+        "lines": [
+          2
+        ],
+        "change": "`<` changed to `<=`",
+        "failure": "Failed: Expected True, but got False. Test ran: {'func': 'is_prime', 'args': [2], 'expected': True}"
+      },
+      {
+        "code": "def is_prime(n):\n    if n < 2:\n        return False\n    if n == 2:\n        return True\n    if n % 2 == 0:\n        return True\n    i = 3\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 2\n    return True",
+        "lines": [
+          7
+        ],
+        "change": "`False` changed to `True`",
+        "failure": "Failed: Expected False, but got True. Test ran: {'func': 'is_prime', 'args': [4], 'expected': False}"
+      },
+      {
+        "code": "def is_prime(n):\n    if n < 2:\n        return False\n    if n == 2:\n        return True\n    if n % 2 != 0:\n        return False\n    i = 3\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 2\n    return True",
+        "lines": [
+          6
+        ],
+        "change": "`==` changed to `!=`",
+        "failure": "Failed: Expected True, but got False. Test ran: {'func': 'is_prime', 'args': [3], 'expected': True}"
+      },
+      {
+        "code": "def is_prime(n):\n    if n < 1:\n        return False\n    if n == 2:\n        return True\n    if n % 2 == 0:\n        return False\n    i = 3\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 2\n    return True",
+        "lines": [
+          2
+        ],
+        "change": "`2` changed to `1`",
+        "failure": "Failed: Expected False, but got True. Test ran: {'func': 'is_prime', 'args': [1], 'expected': False}"
+      },
+      {
+        "code": "def is_prime(n):\n    if n < 2:\n        return False\n    if n == 2:\n        return True\n    if n % 2 == 0:\n        return False\n    i = 3\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 2\n    return False",
+        "lines": [
+          13
+        ],
+        "change": "`True` changed to `False`",
+        "failure": "Failed: Expected True, but got False. Test ran: {'func': 'is_prime', 'args': [3], 'expected': True}"
+      },
+      {
+        "code": "def is_prime(n):\n    if n < 2:\n        return False\n    if n == 2:\n        return False\n    if n % 2 == 0:\n        return False\n    i = 3\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 2\n    return True",
+        "lines": [
+          5
+        ],
+        "change": "`True` changed to `False`",
+        "failure": "Failed: Expected True, but got False. Test ran: {'func': 'is_prime', 'args': [2], 'expected': True}"
+      },
+      {
+        "code": "def is_prime(n):\n    if n < 2:\n        return False\n    if n == 2:\n        return True\n    if n // 2 == 0:\n        return False\n    i = 3\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 2\n    return True",
+        "lines": [
+          6
+        ],
+        "change": "`%` changed to `//`",
+        "failure": "Failed: Expected False, but got True. Test ran: {'func': 'is_prime', 'args': [4], 'expected': False}"
+      },
+      {
+        "code": "def is_prime(n):\n    if n < 2:\n        return False\n    if n == 2:\n        return True\n    if n % 2 == 0:\n        return False\n    i = 3\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i -= 2\n    return True",
+        "lines": [
+          12
+        ],
+        "change": "`+=` changed to `-=`",
+        "failure": "Failed: Expected True, but got False. Test ran: {'func': 'is_prime', 'args': [17], 'expected': True}"
+      },
+      {
+        "code": "def is_prime(n):\n    if n < 2:\n        return False\n    if n == 2:\n        return True\n    if n % 2 == 0:\n        return False\n    i = 3\n    while i * i > n:\n        if n % i == 0:\n            return False\n        i += 2\n    return True",
+        "lines": [
+          9
+        ],
+        "change": "`<=` changed to `>`",
+        "failure": "Failed: Expected True, but got False. Test ran: {'func': 'is_prime', 'args': [3], 'expected': True}"
+      },
+      {
+        "code": "def is_prime(n):\n    if n < 2:\n        return False\n    if n == 3:\n        return True\n    if n % 2 == 0:\n        return False\n    i = 3\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 2\n    return True",
+        "lines": [
+          4
+        ],
+        "change": "`2` changed to `3`",
+        "failure": "Failed: Expected True, but got False. Test ran: {'func': 'is_prime', 'args': [2], 'expected': True}"
+      },
+      {
+        "code": "def is_prime(n):\n    if n < 2:\n        return False\n    if n == 2:\n        return True\n    if n % 3 == 0:\n        return False\n    i = 3\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 2\n    return True",
+        "lines": [
+          6
+        ],
+        "change": "`2` changed to `3`",
+        "failure": "Failed: Expected True, but got False. Test ran: {'func': 'is_prime', 'args': [3], 'expected': True}"
+      },
+      {
+        "code": "def is_prime(n):\n    if n < 2:\n        return True\n    if n == 2:\n        return True\n    if n % 2 == 0:\n        return False\n    i = 3\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 2\n    return True",
+        "lines": [
+          3
+        ],
+        "change": "`False` changed to `True`",
+        "failure": "Failed: Expected False, but got True. Test ran: {'func': 'is_prime', 'args': [-5], 'expected': False}"
+      },
+      {
+        "code": "def is_prime(n):\n    if n < 2:\n        return False\n    if n == 2:\n        return True\n    if n % 2 == 0:\n        return False\n    i = 3\n    while i * i <= n:\n        if n % i == 1:\n            return False\n        i += 2\n    return True",
+        "lines": [
+          10
+        ],
+        "change": "`0` changed to `1`",
+        "failure": "Failed: Expected True, but got False. Test ran: {'func': 'is_prime', 'args': [97], 'expected': True}"
+      }
+    ],
+    "bugs_for": "bdc7776690ecf6fb4e8b84e32410a665711b07404068fc187d1ccff909dcb185"
+  },
+  {
+    "func": "binary_search",
+    "signature": "binary_search(items, target)",
+    "description": "returns the index of target in the sorted list items using binary search, or -1 if target is not in the list; if target appears more than once, any of its indexes is valid",
+    "code": "def binary_search(items, target):\n    left = 0\n    right = len(items) - 1\n    while left <= right:\n        mid = (left + right) // 2\n        if items[mid] == target:\n            return mid\n        elif items[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1",
+    "tests": [
+      {
+        "func": "binary_search",
+        "args": [
+          [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          3
+        ],
+        "expected": 2
+      },
+      {
+        "func": "binary_search",
+        "args": [
+          [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          1
+        ],
+        "expected": 0
+      },
+      {
+        "func": "binary_search",
+        "args": [
+          [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          5
+        ],
+        "expected": 4
+      },
+      {
+        "func": "binary_search",
+        "args": [
+          [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          6
+        ],
+        "expected": -1
+      },
+      {
+        "func": "binary_search",
+        "args": [
+          [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          0
+        ],
+        "expected": -1
+      },
+      {
+        "func": "binary_search",
+        "args": [
+          [],
+          1
+        ],
+        "expected": -1
+      },
+      {
+        "func": "binary_search",
+        "args": [
+          [
+            10
+          ],
+          10
+        ],
+        "expected": 0
+      },
+      {
+        "func": "binary_search",
+        "args": [
+          [
+            10
+          ],
+          5
+        ],
+        "expected": -1
+      },
+      {
+        "func": "binary_search",
+        "args": [
+          [
+            -5,
+            -2,
+            0,
+            3,
+            8
+          ],
+          -2
+        ],
+        "expected": 1
+      },
+      {
+        "func": "binary_search",
+        "args": [
+          [
+            -5,
+            -2,
+            0,
+            3,
+            8
+          ],
+          3
+        ],
+        "expected": 3
+      },
+      {
+        "func": "binary_search",
+        "args": [
+          [
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16
+          ],
+          12
+        ],
+        "expected": 5
+      }
+    ],
+    "bugs": [
+      {
+        "code": "def binary_search(items, target):\n    left = 0\n    right = len(items) - 1\n    while left <= right:\n        mid = (left + right) // 2\n        if items[mid] != target:\n            return mid\n        elif items[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1",
+        "lines": [
+          6
+        ],
+        "change": "`==` changed to `!=`",
+        "failure": "Failed: Expected 2, but got 0. Test ran: {'func': 'binary_search', 'args': [[1, 2, 3, 4, 5], 3], 'expected': 2}"
+      },
+      {
+        "code": "def binary_search(items, target):\n    left = 0\n    right = len(items) - 1\n    while left <= right:\n        mid = (left + right) // 2\n        if items[mid] == target:\n            return mid\n        elif items[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 2\n    return -1",
+        "lines": [
+          11
+        ],
+        "change": "`1` changed to `2`",
+        "failure": "Failed: Expected 1, but got -1. Test ran: {'func': 'binary_search', 'args': [[-5, -2, 0, 3, 8], -2], 'expected': 1}"
+      },
+      {
+        "code": "def binary_search(items, target):\n    left = 0\n    right = len(items) - 1\n    while left <= right:\n        mid = (left + right) // 2\n        if items[mid] == target:\n            return mid\n        elif items[mid] < target:\n            left = mid + 2\n        else:\n            right = mid - 1\n    return -1",
+        "lines": [
+          9
+        ],
+        "change": "`1` changed to `2`",
+        "failure": "Failed: Expected 1, but got -1. Test ran: {'func': 'binary_search', 'args': [[-5, -2, 0, 3, 8], -2], 'expected': 1}"
+      },
+      {
+        "code": "def binary_search(items, target):\n    left = 0\n    right = len(items) - 1\n    while left <= right:\n        mid = (left + right) // 2\n        if items[mid] == target:\n            return mid\n        elif items[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -2",
+        "lines": [
+          12
+        ],
+        "change": "`-1` changed to `-2`",
+        "failure": "Failed: Expected -1, but got -2. Test ran: {'func': 'binary_search', 'args': [[1, 2, 3, 4, 5], 6], 'expected': -1}"
+      },
+      {
+        "code": "def binary_search(items, target):\n    left = 0\n    right = len(items) - 1\n    while left > right:\n        mid = (left + right) // 2\n        if items[mid] == target:\n            return mid\n        elif items[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1",
+        "lines": [
+          4
+        ],
+        "change": "`<=` changed to `>`",
+        "failure": "Failed: Expected 2, but got -1. Test ran: {'func': 'binary_search', 'args': [[1, 2, 3, 4, 5], 3], 'expected': 2}"
+      },
+      {
+        "code": "def binary_search(items, target):\n    left = 0\n    right = len(items) - 1\n    while left <= right:\n        mid = (left + right) // 2\n        if items[mid] == target:\n            return mid\n        elif items[mid] >= target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1",
+        "lines": [
+          8
+        ],
+        "change": "`<` changed to `>=`",
+        "failure": "Failed: Expected 0, but got -1. Test ran: {'func': 'binary_search', 'args': [[1, 2, 3, 4, 5], 1], 'expected': 0}"
+      },
+      {
+        "code": "def binary_search(items, target):\n    left = -1\n    right = len(items) - 1\n    while left <= right:\n        mid = (left + right) // 2\n        if items[mid] == target:\n            return mid\n        elif items[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1",
+        "lines": [
+          2
+        ],
+        "change": "`0` changed to `-1`",
+        "failure": "Failed: Expected 0, but got -1. Test ran: {'func': 'binary_search', 'args': [[1, 2, 3, 4, 5], 1], 'expected': 0}"
+      },
+      {
+        "code": "def binary_search(items, target):\n    left = 0\n    right = len(items) + 1\n    while left <= right:\n        mid = (left + right) // 2\n        if items[mid] == target:\n            return mid\n        elif items[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1",
+        "lines": [
+          3
+        ],
+        "change": "`-` changed to `+`",
+        "failure": "Error: IndexError. Test ran: {'func': 'binary_search', 'args': [[1, 2, 3, 4, 5], 5], 'expected': 4}"
+      },
+      {
+        "code": "def binary_search(items, target):\n    left = 0\n    right = len(items) - 1\n    while left <= right:\n        mid = (left + right) * 2\n        if items[mid] == target:\n            return mid\n        elif items[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1",
+        "lines": [
+          5
+        ],
+        "change": "`//` changed to `*`",
+        "failure": "Error: IndexError. Test ran: {'func': 'binary_search', 'args': [[1, 2, 3, 4, 5], 3], 'expected': 2}"
+      },
+      {
+        "code": "def binary_search(items, target):\n    left = 0\n    right = len(items) - 1\n    while left <= right:\n        mid = (left + right) // 2\n        if items[mid] == target:\n            return mid\n        elif items[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return 0",
+        "lines": [
+          12
+        ],
+        "change": "`-1` changed to `0`",
+        "failure": "Failed: Expected -1, but got 0. Test ran: {'func': 'binary_search', 'args': [[1, 2, 3, 4, 5], 6], 'expected': -1}"
+      },
+      {
+        "code": "def binary_search(items, target):\n    left = 0\n    right = len(items) - 2\n    while left <= right:\n        mid = (left + right) // 2\n        if items[mid] == target:\n            return mid\n        elif items[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1",
+        "lines": [
+          3
+        ],
+        "change": "`1` changed to `2`",
+        "failure": "Failed: Expected 4, but got -1. Test ran: {'func': 'binary_search', 'args': [[1, 2, 3, 4, 5], 5], 'expected': 4}"
+      },
+      {
+        "code": "def binary_search(items, target):\n    left = 0\n    right = len(items) - 1\n    while left < right:\n        mid = (left + right) // 2\n        if items[mid] == target:\n            return mid\n        elif items[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1",
+        "lines": [
+          4
+        ],
+        "change": "`<=` changed to `<`",
+        "failure": "Failed: Expected 4, but got -1. Test ran: {'func': 'binary_search', 'args': [[1, 2, 3, 4, 5], 5], 'expected': 4}"
+      },
+      {
+        "code": "def binary_search(items, target):\n    left = 0\n    right = len(items) - 1\n    while left <= right:\n        mid = (left + right) // 2\n        if items[mid] == target:\n            return mid\n        elif items[mid] < target:\n            left = mid + 1\n        else:\n            right = mid + 1\n    return -1",
+        "lines": [
+          11
+        ],
+        "change": "`-` changed to `+`",
+        "failure": "Error: Timeout after 5s. Test ran: {'func': 'binary_search', 'args': [[1, 2, 3, 4, 5], 1], 'expected': 0}"
+      },
+      {
+        "code": "def binary_search(items, target):\n    left = 0\n    right = len(items) - 1\n    while left <= right:\n        mid = (left + right) // 2\n        if items[mid] == target:\n            return mid\n        elif items[mid] < target:\n            left = mid - 1\n        else:\n            right = mid - 1\n    return -1",
+        "lines": [
+          9
+        ],
+        "change": "`+` changed to `-`",
+        "failure": "Error: Timeout after 5s. Test ran: {'func': 'binary_search', 'args': [[1, 2, 3, 4, 5], 5], 'expected': 4}"
+      },
+      {
+        "code": "def binary_search(items, target):\n    left = 1\n    right = len(items) - 1\n    while left <= right:\n        mid = (left + right) // 2\n        if items[mid] == target:\n            return mid\n        elif items[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1",
+        "lines": [
+          2
+        ],
+        "change": "`0` changed to `1`",
+        "failure": "Failed: Expected 0, but got -1. Test ran: {'func': 'binary_search', 'args': [[1, 2, 3, 4, 5], 1], 'expected': 0}"
+      },
+      {
+        "code": "def binary_search(items, target):\n    left = 0\n    right = len(items) - 1\n    while left <= right:\n        mid = (left + right) // 3\n        if items[mid] == target:\n            return mid\n        elif items[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1",
+        "lines": [
+          5
+        ],
+        "change": "`2` changed to `3`",
+        "failure": "Error: Timeout after 5s. Test ran: {'func': 'binary_search', 'args': [[1, 2, 3, 4, 5], 5], 'expected': 4}"
+      },
+      {
+        "code": "def binary_search(items, target):\n    left = 0\n    right = len(items) - 1\n    while left <= right:\n        mid = (left - right) // 2\n        if items[mid] == target:\n            return mid\n        elif items[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1",
+        "lines": [
+          5
+        ],
+        "change": "`+` changed to `-`",
+        "failure": "Failed: Expected 2, but got -1. Test ran: {'func': 'binary_search', 'args': [[1, 2, 3, 4, 5], 3], 'expected': 2}"
+      }
+    ],
+    "bugs_for": "8ac574c5ea47252bccf7cd4c6c8b4f8412fe6c943935a096399202dc7eacc08a"
+  },
+  {
+    "func": "run_length_encode",
+    "signature": "run_length_encode(s)",
+    "description": "returns the run-length encoding of the string s, where each run of a repeated character becomes the character followed by the run length (for example 'aaabcc' becomes 'a3b1c2'); an empty string returns an empty string",
+    "code": "def run_length_encode(s):\n    if not s:\n        return ''\n    res = ''\n    curr = s[0]\n    count = 0\n    for char in s:\n        if char == curr:\n            count += 1\n        else:\n            res += curr + str(count)\n            curr = char\n            count = 1\n    res += curr + str(count)\n    return res",
+    "tests": [
+      {
+        "func": "run_length_encode",
+        "args": [
+          ""
+        ],
+        "expected": ""
+      },
+      {
+        "func": "run_length_encode",
+        "args": [
+          "a"
+        ],
+        "expected": "a1"
+      },
+      {
+        "func": "run_length_encode",
+        "args": [
+          "aaabcc"
+        ],
+        "expected": "a3b1c2"
+      },
+      {
+        "func": "run_length_encode",
+        "args": [
+          "abcd"
+        ],
+        "expected": "a1b1c1d1"
+      },
+      {
+        "func": "run_length_encode",
+        "args": [
+          "aaaaa"
+        ],
+        "expected": "a5"
+      },
+      {
+        "func": "run_length_encode",
+        "args": [
+          "aabbbcccc"
+        ],
+        "expected": "a2b3c4"
+      },
+      {
+        "func": "run_length_encode",
+        "args": [
+          "ababab"
+        ],
+        "expected": "a1b1a1b1a1b1"
+      },
+      {
+        "func": "run_length_encode",
+        "args": [
+          "zZZzzZ"
+        ],
+        "expected": "z1Z2z2Z1"
+      },
+      {
+        "func": "run_length_encode",
+        "args": [
+          "   "
+        ],
+        "expected": " 3"
+      },
+      {
+        "func": "run_length_encode",
+        "args": [
+          "mississippi"
+        ],
+        "expected": "m1i1s2i1s2i1p2i1"
+      }
+    ],
+    "bugs": [
+      {
+        "code": "def run_length_encode(s):\n    if s:\n        return ''\n    res = ''\n    curr = s[0]\n    count = 0\n    for char in s:\n        if char == curr:\n            count += 1\n        else:\n            res += curr + str(count)\n            curr = char\n            count = 1\n    res += curr + str(count)\n    return res",
+        "lines": [
+          2
+        ],
+        "change": "`not` removed",
+        "failure": "Error: IndexError. Test ran: {'func': 'run_length_encode', 'args': [''], 'expected': ''}"
+      },
+      {
+        "code": "def run_length_encode(s):\n    if not s:\n        return ''\n    res = ''\n    curr = s[0]\n    count = 0\n    for char in s:\n        if char == curr:\n            count += 2\n        else:\n            res += curr + str(count)\n            curr = char\n            count = 1\n    res += curr + str(count)\n    return res",
+        "lines": [
+          9
+        ],
+        "change": "`1` changed to `2`",
+        "failure": "Failed: Expected a1, but got a2. Test ran: {'func': 'run_length_encode', 'args': ['a'], 'expected': 'a1'}"
+      },
+      {
+        "code": "def run_length_encode(s):\n    if not s:\n        return ''\n    res = ''\n    curr = s[0]\n    count = 0\n    for char in s:\n        if char == curr:\n            count += 1\n        else:\n            res -= curr + str(count)\n            curr = char\n            count = 1\n    res += curr + str(count)\n    return res",
+        "lines": [
+          11
+        ],
+        "change": "`+=` changed to `-=`",
+        "failure": "Error: TypeError. Test ran: {'func': 'run_length_encode', 'args': ['aaabcc'], 'expected': 'a3b1c2'}"
+      },
+      {
+        "code": "def run_length_encode(s):\n    if not s:\n        return ''\n    res = ''\n    curr = s[1]\n    count = 0\n    for char in s:\n        if char == curr:\n            count += 1\n        else:\n            res += curr + str(count)\n            curr = char\n            count = 1\n    res += curr + str(count)\n    return res",
+        "lines": [
+          5
+        ],
+        "change": "`0` changed to `1`",
+        "failure": "Error: IndexError. Test ran: {'func': 'run_length_encode', 'args': ['a'], 'expected': 'a1'}"
+      },
+      {
+        "code": "def run_length_encode(s):\n    if not s:\n        return ''\n    res = ''\n    curr = s[0]\n    count = 1\n    for char in s:\n        if char == curr:\n            count += 1\n        else:\n            res += curr + str(count)\n            curr = char\n            count = 1\n    res += curr + str(count)\n    return res",
+        "lines": [
+          6
+        ],
+        "change": "`0` changed to `1`",
+        "failure": "Failed: Expected a1, but got a2. Test ran: {'func': 'run_length_encode', 'args': ['a'], 'expected': 'a1'}"
+      },
+      {
+        "code": "def run_length_encode(s):\n    if not s:\n        return ''\n    res = ''\n    curr = s[0]\n    count = -1\n    for char in s:\n        if char == curr:\n            count += 1\n        else:\n            res += curr + str(count)\n            curr = char\n            count = 1\n    res += curr + str(count)\n    return res",
+        "lines": [
+          6
+        ],
+        "change": "`0` changed to `-1`",
+        "failure": "Failed: Expected a1, but got a0. Test ran: {'func': 'run_length_encode', 'args': ['a'], 'expected': 'a1'}"
+      },
+      {
+        "code": "def run_length_encode(s):\n    if not s:\n        return ''\n    res = ''\n    curr = s[0]\n    count = 0\n    for char in s:\n        if char != curr:\n            count += 1\n        else:\n            res += curr + str(count)\n            curr = char\n            count = 1\n    res += curr + str(count)\n    return res",
+        "lines": [
+          8
+        ],
+        "change": "`==` changed to `!=`",
+        "failure": "Failed: Expected a1, but got a0a1. Test ran: {'func': 'run_length_encode', 'args': ['a'], 'expected': 'a1'}"
+      },
+      {
+        "code": "def run_length_encode(s):\n    if not s:\n        return ''\n    res = ''\n    curr = s[0]\n    count = 0\n    for char in s:\n        if char == curr:\n            count -= 1\n        else:\n            res += curr + str(count)\n            curr = char\n            count = 1\n    res += curr + str(count)\n    return res",
+        "lines": [
+          9
+        ],
+        "change": "`+=` changed to `-=`",
+        "failure": "Failed: Expected a1, but got a-1. Test ran: {'func': 'run_length_encode', 'args': ['a'], 'expected': 'a1'}"
+      },
+      {
+        "code": "def run_length_encode(s):\n    if not s:\n        return ''\n    res = ''\n    curr = s[0]\n    count = 0\n    for char in s:\n        if char == curr:\n            count += 1\n        else:\n            res += curr + str(count)\n            curr = char\n            count = 1\n    res += curr - str(count)\n    return res",
+        "lines": [
+          14
+        ],
+        "change": "`+` changed to `-`",
+        "failure": "Error: TypeError. Test ran: {'func': 'run_length_encode', 'args': ['a'], 'expected': 'a1'}"
+      },
+      {
+        "code": "def run_length_encode(s):\n    if not s:\n        return ''\n    res = ''\n    curr = s[0]\n    count = 0\n    for char in s:\n        if char == curr:\n            count += 1\n        else:\n            res += curr + str(count)\n            curr = char\n            count = 1\n    res -= curr + str(count)\n    return res",
+        "lines": [
+          14
+        ],
+        "change": "`+=` changed to `-=`",
+        "failure": "Error: TypeError. Test ran: {'func': 'run_length_encode', 'args': ['a'], 'expected': 'a1'}"
+      },
+      {
+        "code": "def run_length_encode(s):\n    if not s:\n        return ''\n    res = ''\n    curr = s[0]\n    count = 0\n    for char in s:\n        if char == curr:\n            count += 1\n        else:\n            res += curr + str(count)\n            curr = char\n            count = 0\n    res += curr + str(count)\n    return res",
+        "lines": [
+          13
+        ],
+        "change": "`1` changed to `0`",
+        "failure": "Failed: Expected a3b1c2, but got a3b0c1. Test ran: {'func': 'run_length_encode', 'args': ['aaabcc'], 'expected': 'a3b1c2'}"
+      },
+      {
+        "code": "def run_length_encode(s):\n    if not s:\n        return ''\n    res = ''\n    curr = s[0]\n    count = 0\n    for char in s:\n        if char == curr:\n            count += 1\n        else:\n            res += curr - str(count)\n            curr = char\n            count = 1\n    res += curr + str(count)\n    return res",
+        "lines": [
+          11
+        ],
+        "change": "`+` changed to `-`",
+        "failure": "Error: TypeError. Test ran: {'func': 'run_length_encode', 'args': ['aaabcc'], 'expected': 'a3b1c2'}"
+      },
+      {
+        "code": "def run_length_encode(s):\n    if not s:\n        return ''\n    res = ''\n    curr = s[-1]\n    count = 0\n    for char in s:\n        if char == curr:\n            count += 1\n        else:\n            res += curr + str(count)\n            curr = char\n            count = 1\n    res += curr + str(count)\n    return res",
+        "lines": [
+          5
+        ],
+        "change": "`0` changed to `-1`",
+        "failure": "Failed: Expected a3b1c2, but got c0a3b1c2. Test ran: {'func': 'run_length_encode', 'args': ['aaabcc'], 'expected': 'a3b1c2'}"
+      },
+      {
+        "code": "def run_length_encode(s):\n    if not s:\n        return ''\n    res = ''\n    curr = s[0]\n    count = 0\n    for char in s:\n        if char == curr:\n            count += 1\n        else:\n            res += curr + str(count)\n            curr = char\n            count = 2\n    res += curr + str(count)\n    return res",
+        "lines": [
+          13
+        ],
+        "change": "`1` changed to `2`",
+        "failure": "Failed: Expected a3b1c2, but got a3b2c3. Test ran: {'func': 'run_length_encode', 'args': ['aaabcc'], 'expected': 'a3b1c2'}"
+      }
+    ],
+    "bugs_for": "729d74a5c3dcb0a6ab9a5a359a00ccd2b125ad55633d061f2a2458a4f4c504f7"
+  },
+  {
+    "func": "caesar_cipher",
+    "signature": "caesar_cipher(text, shift)",
+    "description": "returns text with every letter shifted forward by shift positions in the alphabet, wrapping around from z to a and keeping upper and lower case; non-letters are left unchanged and shift may be negative",
+    "code": "def caesar_cipher(text, shift):\n    result = ''\n    for char in text:\n        if 'a' <= char <= 'z':\n            base = ord('a')\n            new_char = chr(base + (ord(char) - base + shift) % 26)\n            result += new_char\n        elif 'A' <= char <= 'Z':\n            base = ord('A')\n            new_char = chr(base + (ord(char) - base + shift) % 26)\n            result += new_char\n        else:\n            result += char\n    return result",
+    "tests": [
+      {
+        "func": "caesar_cipher",
+        "args": [
+          "abc",
+          1
+        ],
+        "expected": "bcd"
+      },
+      {
+        "func": "caesar_cipher",
+        "args": [
+          "Hello, World!",
+          3
+        ],
+        "expected": "Khoor, Zruog!"
+      },
+      {
+        "func": "caesar_cipher",
+        "args": [
+          "xyz",
+          3
+        ],
+        "expected": "abc"
+      },
+      {
+        "func": "caesar_cipher",
+        "args": [
+          "XYZ",
+          3
+        ],
+        "expected": "ABC"
+      },
+      {
+        "func": "caesar_cipher",
+        "args": [
+          "abc",
+          -1
+        ],
+        "expected": "zab"
+      },
+      {
+        "func": "caesar_cipher",
+        "args": [
+          "abc",
+          0
+        ],
+        "expected": "abc"
+      },
+      {
+        "func": "caesar_cipher",
+        "args": [
+          "",
+          5
+        ],
+        "expected": ""
+      },
+      {
+        "func": "caesar_cipher",
+        "args": [
+          "abc",
+          26
+        ],
+        "expected": "abc"
+      },
+      {
+        "func": "caesar_cipher",
+        "args": [
+          "The Quick Brown Fox",
+          13
+        ],
+        "expected": "Gur Dhvpx Oebja Sbk"
+      },
+      {
+        "func": "caesar_cipher",
+        "args": [
+          "12345!@#$%",
+          5
+        ],
+        "expected": "12345!@#$%"
+      },
+      {
+        "func": "caesar_cipher",
+        "args": [
+          "aBcD",
+          -2
+        ],
+        "expected": "yZaB"
+      }
+    ],
+    "bugs": [
+      {
+        "code": "def caesar_cipher(text, shift):\n    result = ''\n    for char in text:\n        if 'a' <= char <= 'z':\n            base = ord('a')\n            new_char = chr(base + (ord(char) - base + shift) % 26)\n            result += new_char\n        elif 'A' <= char <= 'Z':\n            base = ord('A')\n            new_char = chr(base - (ord(char) - base + shift) % 26)\n            result += new_char\n        else:\n            result += char\n    return result",
+        "lines": [
+          10
+        ],
+        "change": "`+` changed to `-`",
+        "failure": "Failed: Expected Khoor, Zruog!, but got 7hoor, (ruog!. Test ran: {'func': 'caesar_cipher', 'args': ['Hello, World!', 3], 'expected': 'Khoor, Zruog!'}"
+      },
+      {
+        "code": "def caesar_cipher(text, shift):\n    result = ''\n    for char in text:\n        if 'a' <= char <= 'z':\n            base = ord('a')\n            new_char = chr(base + (ord(char) - base + shift) % 27)\n            result += new_char\n        elif 'A' <= char <= 'Z':\n            base = ord('A')\n            new_char = chr(base + (ord(char) - base + shift) % 26)\n            result += new_char\n        else:\n            result += char\n    return result",
+        "lines": [
+          6
+        ],
+        "change": "`26` changed to `27`",
+        "failure": "Failed: Expected abc, but got {ab. Test ran: {'func': 'caesar_cipher', 'args': ['xyz', 3], 'expected': 'abc'}"
+      },
+      {
+        "code": "def caesar_cipher(text, shift):\n    result = ''\n    for char in text:\n        if 'a' <= char <= 'z':\n            base = ord('a')\n            new_char = chr(base + (ord(char) + base + shift) % 26)\n            result += new_char\n        elif 'A' <= char <= 'Z':\n            base = ord('A')\n            new_char = chr(base + (ord(char) - base + shift) % 26)\n            result += new_char\n        else:\n            result += char\n    return result",
+        "lines": [
+          6
+        ],
+        "change": "`-` changed to `+`",
+        "failure": "Failed: Expected bcd, but got nop. Test ran: {'func': 'caesar_cipher', 'args': ['abc', 1], 'expected': 'bcd'}"
+      },
+      {
+        "code": "def caesar_cipher(text, shift):\n    result = ''\n    for char in text:\n        if 'a' < char <= 'z':\n            base = ord('a')\n            new_char = chr(base + (ord(char) - base + shift) % 26)\n            result += new_char\n        elif 'A' <= char <= 'Z':\n            base = ord('A')\n            new_char = chr(base + (ord(char) - base + shift) % 26)\n            result += new_char\n        else:\n            result += char\n    return result",
+        "lines": [
+          4
+        ],
+        "change": "`<=` changed to `<`",
+        "failure": "Failed: Expected bcd, but got acd. Test ran: {'func': 'caesar_cipher', 'args': ['abc', 1], 'expected': 'bcd'}"
+      },
+      {
+        "code": "def caesar_cipher(text, shift):\n    result = ''\n    for char in text:\n        if 'a' <= char <= 'z':\n            base = ord('a')\n            new_char = chr(base + (ord(char) - base + shift) % 26)\n            result += new_char\n        elif 'A' <= char <= 'Z':\n            base = ord('A')\n            new_char = chr(base + (ord(char) - base + shift) % 27)\n            result += new_char\n        else:\n            result += char\n    return result",
+        "lines": [
+          10
+        ],
+        "change": "`26` changed to `27`",
+        "failure": "Failed: Expected ABC, but got [AB. Test ran: {'func': 'caesar_cipher', 'args': ['XYZ', 3], 'expected': 'ABC'}"
+      },
+      {
+        "code": "def caesar_cipher(text, shift):\n    result = ''\n    for char in text:\n        if 'a' <= char <= 'z':\n            base = ord('a')\n            new_char = chr(base + (ord(char) - base - shift) % 26)\n            result += new_char\n        elif 'A' <= char <= 'Z':\n            base = ord('A')\n            new_char = chr(base + (ord(char) - base + shift) % 26)\n            result += new_char\n        else:\n            result += char\n    return result",
+        "lines": [
+          6
+        ],
+        "change": "`+` changed to `-`",
+        "failure": "Failed: Expected bcd, but got zab. Test ran: {'func': 'caesar_cipher', 'args': ['abc', 1], 'expected': 'bcd'}"
+      },
+      {
+        "code": "def caesar_cipher(text, shift):\n    result = ''\n    for char in text:\n        if 'a' <= char <= 'z':\n            base = ord('a')\n            new_char = chr(base + (ord(char) - base + shift) % 26)\n            result -= new_char\n        elif 'A' <= char <= 'Z':\n            base = ord('A')\n            new_char = chr(base + (ord(char) - base + shift) % 26)\n            result += new_char\n        else:\n            result += char\n    return result",
+        "lines": [
+          7
+        ],
+        "change": "`+=` changed to `-=`",
+        "failure": "Error: TypeError. Test ran: {'func': 'caesar_cipher', 'args': ['abc', 1], 'expected': 'bcd'}"
+      },
+      {
+        "code": "def caesar_cipher(text, shift):\n    result = ''\n    for char in text:\n        if 'a' <= char <= 'z':\n            base = ord('a')\n            new_char = chr(base + (ord(char) - base + shift) % 26)\n            result += new_char\n        elif 'A' <= char <= 'Z':\n            base = ord('A')\n            new_char = chr(base + (ord(char) - base + shift) % 26)\n            result -= new_char\n        else:\n            result += char\n    return result",
+        "lines": [
+          11
+        ],
+        "change": "`+=` changed to `-=`",
+        "failure": "Error: TypeError. Test ran: {'func': 'caesar_cipher', 'args': ['Hello, World!', 3], 'expected': 'Khoor, Zruog!'}"
+      },
+      {
+        "code": "def caesar_cipher(text, shift):\n    result = ''\n    for char in text:\n        if 'a' <= char <= 'z':\n            base = ord('a')\n            new_char = chr(base + (ord(char) - base + shift) % 26)\n            result += new_char\n        elif 'A' <= char <= 'Z':\n            base = ord('A')\n            new_char = chr(base + (ord(char) - base + shift) % 25)\n            result += new_char\n        else:\n            result += char\n    return result",
+        "lines": [
+          10
+        ],
+        "change": "`26` changed to `25`",
+        "failure": "Failed: Expected Khoor, Zruog!, but got Khoor, Aruog!. Test ran: {'func': 'caesar_cipher', 'args': ['Hello, World!', 3], 'expected': 'Khoor, Zruog!'}"
+      },
+      {
+        "code": "def caesar_cipher(text, shift):\n    result = ''\n    for char in text:\n        if 'a' <= char <= 'z':\n            base = ord('a')\n            new_char = chr(base + (ord(char) - base + shift) % 26)\n            result += new_char\n        elif 'A' <= char < 'Z':\n            base = ord('A')\n            new_char = chr(base + (ord(char) - base + shift) % 26)\n            result += new_char\n        else:\n            result += char\n    return result",
+        "lines": [
+          8
+        ],
+        "change": "`<=` changed to `<`",
+        "failure": "Failed: Expected ABC, but got ABZ. Test ran: {'func': 'caesar_cipher', 'args': ['XYZ', 3], 'expected': 'ABC'}"
+      },
+      {
+        "code": "def caesar_cipher(text, shift):\n    result = ''\n    for char in text:\n        if 'a' <= char <= 'z':\n            base = ord('a')\n            new_char = chr(base + (ord(char) - base + shift) % 26)\n            result += new_char\n        elif 'A' <= char <= 'Z':\n            base = ord('A')\n            new_char = chr(base + (ord(char) - base + shift) % 26)\n            result += new_char\n        else:\n            result -= char\n    return result",
+        "lines": [
+          13
+        ],
+        "change": "`+=` changed to `-=`",
+        "failure": "Error: TypeError. Test ran: {'func': 'caesar_cipher', 'args': ['Hello, World!', 3], 'expected': 'Khoor, Zruog!'}"
+      },
+      {
+        "code": "def caesar_cipher(text, shift):\n    result = ''\n    for char in text:\n        if 'a' <= char <= 'z':\n            base = ord('a')\n            new_char = chr(base - (ord(char) - base + shift) % 26)\n            result += new_char\n        elif 'A' <= char <= 'Z':\n            base = ord('A')\n            new_char = chr(base + (ord(char) - base + shift) % 26)\n            result += new_char\n        else:\n            result += char\n    return result",
+        "lines": [
+          6
+        ],
+        "change": "`+` changed to `-`",
+        "failure": "Failed: Expected bcd, but got `_^. Test ran: {'func': 'caesar_cipher', 'args': ['abc', 1], 'expected': 'bcd'}"
+      },
+      {
+        "code": "def caesar_cipher(text, shift):\n    result = ''\n    for char in text:\n        if 'a' <= char <= 'z':\n            base = ord('a')\n            new_char = chr(base + (ord(char) - base + shift) % 26)\n            result += new_char\n        elif 'A' <= char <= 'Z':\n            base = ord('A')\n            new_char = chr(base + (ord(char) - base - shift) % 26)\n            result += new_char\n        else:\n            result += char\n    return result",
+        "lines": [
+          10
+        ],
+        "change": "`+` changed to `-`",
+        "failure": "Failed: Expected Khoor, Zruog!, but got Ehoor, Truog!. Test ran: {'func': 'caesar_cipher', 'args': ['Hello, World!', 3], 'expected': 'Khoor, Zruog!'}"
+      },
+      {
+        "code": "def caesar_cipher(text, shift):\n    result = ''\n    for char in text:\n        if 'a' <= char <= 'z':\n            base = ord('a')\n            new_char = chr(base + (ord(char) - base + shift) // 26)\n            result += new_char\n        elif 'A' <= char <= 'Z':\n            base = ord('A')\n            new_char = chr(base + (ord(char) - base + shift) % 26)\n            result += new_char\n        else:\n            result += char\n    return result",
+        "lines": [
+          6
+        ],
+        "change": "`%` changed to `//`",
+        "failure": "Failed: Expected bcd, but got aaa. Test ran: {'func': 'caesar_cipher', 'args': ['abc', 1], 'expected': 'bcd'}"
+      },
+      {
+        "code": "def caesar_cipher(text, shift):\n    result = ''\n    for char in text:\n        if 'a' <= char < 'z':\n            base = ord('a')\n            new_char = chr(base + (ord(char) - base + shift) % 26)\n            result += new_char\n        elif 'A' <= char <= 'Z':\n            base = ord('A')\n            new_char = chr(base + (ord(char) - base + shift) % 26)\n            result += new_char\n        else:\n            result += char\n    return result",
+        "lines": [
+          4
+        ],
+        "change": "`<=` changed to `<`",
+        "failure": "Failed: Expected abc, but got abz. Test ran: {'func': 'caesar_cipher', 'args': ['xyz', 3], 'expected': 'abc'}"
+      },
+      {
+        "code": "def caesar_cipher(text, shift):\n    result = ''\n    for char in text:\n        if 'a' <= char <= 'z':\n            base = ord('a')\n            new_char = chr(base + (ord(char) - base + shift) % 26)\n            result += new_char\n        elif 'A' <= char <= 'Z':\n            base = ord('A')\n            new_char = chr(base + (ord(char) - base + shift) // 26)\n            result += new_char\n        else:\n            result += char\n    return result",
+        "lines": [
+          10
+        ],
+        "change": "`%` changed to `//`",
+        "failure": "Failed: Expected Khoor, Zruog!, but got Ahoor, Aruog!. Test ran: {'func': 'caesar_cipher', 'args': ['Hello, World!', 3], 'expected': 'Khoor, Zruog!'}"
+      },
+      {
+        "code": "def caesar_cipher(text, shift):\n    result = ''\n    for char in text:\n        if 'a' <= char <= 'z':\n            base = ord('a')\n            new_char = chr(base + (ord(char) - base + shift) % 25)\n            result += new_char\n        elif 'A' <= char <= 'Z':\n            base = ord('A')\n            new_char = chr(base + (ord(char) - base + shift) % 26)\n            result += new_char\n        else:\n            result += char\n    return result",
+        "lines": [
+          6
+        ],
+        "change": "`26` changed to `25`",
+        "failure": "Failed: Expected abc, but got bcd. Test ran: {'func': 'caesar_cipher', 'args': ['xyz', 3], 'expected': 'abc'}"
+      }
+    ],
+    "bugs_for": "02a1f647e69d410a1e576f2a6d890d2788c792b90716863a305d8a2530a10662"
+  },
+  {
+    "func": "merge_intervals",
+    "signature": "merge_intervals(intervals)",
+    "description": "takes a list of [start, end] pairs and returns a new list of [start, end] pairs where overlapping or touching intervals are merged, sorted by start",
+    "code": "def merge_intervals(intervals):\n    if not intervals:\n        return []\n    intervals.sort(key=lambda x: x[0])\n    merged = [intervals[0]]\n    for current in intervals[1:]:\n        previous = merged[-1]\n        if current[0] <= previous[1]:\n            previous[1] = max(previous[1], current[1])\n        else:\n            merged.append(current)\n    return merged",
+    "tests": [
+      {
+        "func": "merge_intervals",
+        "args": [
+          [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              15,
+              18
+            ]
+          ]
+        ],
+        "expected": [
+          [
+            1,
+            6
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            15,
+            18
+          ]
+        ]
+      },
+      {
+        "func": "merge_intervals",
+        "args": [
+          [
+            [
+              1,
+              4
+            ],
+            [
+              4,
+              5
+            ]
+          ]
+        ],
+        "expected": [
+          [
+            1,
+            5
+          ]
+        ]
+      },
+      {
+        "func": "merge_intervals",
+        "args": [
+          []
+        ],
+        "expected": []
+      },
+      {
+        "func": "merge_intervals",
+        "args": [
+          [
+            [
+              1,
+              4
+            ]
+          ]
+        ],
+        "expected": [
+          [
+            1,
+            4
+          ]
+        ]
+      },
+      {
+        "func": "merge_intervals",
+        "args": [
+          [
+            [
+              1,
+              4
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              3,
+              5
+            ]
+          ]
+        ],
+        "expected": [
+          [
+            0,
+            5
+          ]
+        ]
+      },
+      {
+        "func": "merge_intervals",
+        "args": [
+          [
+            [
+              -5,
+              -1
+            ],
+            [
+              -2,
+              3
+            ],
+            [
+              4,
+              9
+            ]
+          ]
+        ],
+        "expected": [
+          [
+            -5,
+            3
+          ],
+          [
+            4,
+            9
+          ]
+        ]
+      },
+      {
+        "func": "merge_intervals",
+        "args": [
+          [
+            [
+              1,
+              5
+            ],
+            [
+              5,
+              10
+            ],
+            [
+              10,
+              15
+            ]
+          ]
+        ],
+        "expected": [
+          [
+            1,
+            15
+          ]
+        ]
+      },
+      {
+        "func": "merge_intervals",
+        "args": [
+          [
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              7
+            ]
+          ]
+        ],
+        "expected": [
+          [
+            1,
+            7
+          ]
+        ]
+      },
+      {
+        "func": "merge_intervals",
+        "args": [
+          [
+            [
+              10,
+              12
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              5,
+              8
+            ]
+          ]
+        ],
+        "expected": [
+          [
+            1,
+            3
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            10,
+            12
+          ]
+        ]
+      },
+      {
+        "func": "merge_intervals",
+        "args": [
+          [
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        ],
+        "expected": [
+          [
+            1,
+            4
+          ]
+        ]
+      }
+    ],
+    "bugs": [
+      {
+        "code": "def merge_intervals(intervals):\n    if not intervals:\n        return []\n    intervals.sort(key=lambda x: x[0])\n    merged = [intervals[0]]\n    for current in intervals[1:]:\n        previous = merged[-1]\n        if current[-1] <= previous[1]:\n            previous[1] = max(previous[1], current[1])\n        else:\n            merged.append(current)\n    return merged",
+        "lines": [
+          8
+        ],
+        "change": "`0` changed to `-1`",
+        "failure": "Failed: Expected [[1, 6], [8, 10], [15, 18]], but got [[1, 3], [2, 6], [8, 10], [15, 18]]. Test ran: {'func': 'merge_intervals', 'args': [[[1, 3], [2, 6], [8, 10], [15, 18]]], 'expected': [[1, 6], [8, 10], [15, 18]]}"
+      },
+      {
+        "code": "def merge_intervals(intervals):\n    if not intervals:\n        return []\n    intervals.sort(key=lambda x: x[0])\n    merged = [intervals[0]]\n    for current in intervals[1:]:\n        previous = merged[-1]\n        if current[0] <= previous[1]:\n            previous[1] = max(previous[1], current[2])\n        else:\n            merged.append(current)\n    return merged",
+        "lines": [
+          9
+        ],
+        "change": "`1` changed to `2`",
+        "failure": "Error: IndexError. Test ran: {'func': 'merge_intervals', 'args': [[[1, 3], [2, 6], [8, 10], [15, 18]]], 'expected': [[1, 6], [8, 10], [15, 18]]}"
+      },
+      {
+        "code": "def merge_intervals(intervals):\n    if not intervals:\n        return []\n    intervals.sort(key=lambda x: x[0])\n    merged = [intervals[0]]\n    for current in intervals[1:]:\n        previous = merged[-1]\n        if current[0] <= previous[1]:\n            previous[1] = max(previous[2], current[1])\n        else:\n            merged.append(current)\n    return merged",
+        "lines": [
+          9
+        ],
+        "change": "`1` changed to `2`",
+        "failure": "Error: IndexError. Test ran: {'func': 'merge_intervals', 'args': [[[1, 3], [2, 6], [8, 10], [15, 18]]], 'expected': [[1, 6], [8, 10], [15, 18]]}"
+      },
+      {
+        "code": "def merge_intervals(intervals):\n    if not intervals:\n        return []\n    intervals.sort(key=lambda x: x[0])\n    merged = [intervals[0]]\n    for current in intervals[1:]:\n        previous = merged[-1]\n        if current[0] <= previous[1]:\n            previous[0] = max(previous[1], current[1])\n        else:\n            merged.append(current)\n    return merged",
+        "lines": [
+          9
+        ],
+        "change": "`1` changed to `0`",
+        "failure": "Failed: Expected [[1, 6], [8, 10], [15, 18]], but got [[6, 3], [8, 10], [15, 18]]. Test ran: {'func': 'merge_intervals', 'args': [[[1, 3], [2, 6], [8, 10], [15, 18]]], 'expected': [[1, 6], [8, 10], [15, 18]]}"
+      },
+      {
+        "code": "def merge_intervals(intervals):\n    if intervals:\n        return []\n    intervals.sort(key=lambda x: x[0])\n    merged = [intervals[0]]\n    for current in intervals[1:]:\n        previous = merged[-1]\n        if current[0] <= previous[1]:\n            previous[1] = max(previous[1], current[1])\n        else:\n            merged.append(current)\n    return merged",
+        "lines": [
+          2
+        ],
+        "change": "`not` removed",
+        "failure": "Failed: Expected [[1, 6], [8, 10], [15, 18]], but got []. Test ran: {'func': 'merge_intervals', 'args': [[[1, 3], [2, 6], [8, 10], [15, 18]]], 'expected': [[1, 6], [8, 10], [15, 18]]}"
+      },
+      {
+        "code": "def merge_intervals(intervals):\n    if not intervals:\n        return []\n    intervals.sort(key=lambda x: x[0])\n    merged = [intervals[0]]\n    for current in intervals[1:]:\n        previous = merged[-1]\n        if current[0] <= previous[2]:\n            previous[1] = max(previous[1], current[1])\n        else:\n            merged.append(current)\n    return merged",
+        "lines": [
+          8
+        ],
+        "change": "`1` changed to `2`",
+        "failure": "Error: IndexError. Test ran: {'func': 'merge_intervals', 'args': [[[1, 3], [2, 6], [8, 10], [15, 18]]], 'expected': [[1, 6], [8, 10], [15, 18]]}"
+      },
+      {
+        "code": "def merge_intervals(intervals):\n    if not intervals:\n        return []\n    intervals.sort(key=lambda x: x[0])\n    merged = [intervals[0]]\n    for current in intervals[1:]:\n        previous = merged[-1]\n        if current[0] < previous[1]:\n            previous[1] = max(previous[1], current[1])\n        else:\n            merged.append(current)\n    return merged",
+        "lines": [
+          8
+        ],
+        "change": "`<=` changed to `<`",
+        "failure": "Failed: Expected [[1, 5]], but got [[1, 4], [4, 5]]. Test ran: {'func': 'merge_intervals', 'args': [[[1, 4], [4, 5]]], 'expected': [[1, 5]]}"
+      },
+      {
+        "code": "def merge_intervals(intervals):\n    if not intervals:\n        return []\n    intervals.sort(key=lambda x: x[0])\n    merged = [intervals[1]]\n    for current in intervals[1:]:\n        previous = merged[-1]\n        if current[0] <= previous[1]:\n            previous[1] = max(previous[1], current[1])\n        else:\n            merged.append(current)\n    return merged",
+        "lines": [
+          5
+        ],
+        "change": "`0` changed to `1`",
+        "failure": "Failed: Expected [[1, 6], [8, 10], [15, 18]], but got [[2, 6], [8, 10], [15, 18]]. Test ran: {'func': 'merge_intervals', 'args': [[[1, 3], [2, 6], [8, 10], [15, 18]]], 'expected': [[1, 6], [8, 10], [15, 18]]}"
+      },
+      {
+        "code": "def merge_intervals(intervals):\n    if not intervals:\n        return []\n    intervals.sort(key=lambda x: x[0])\n    merged = [intervals[0]]\n    for current in intervals[1:]:\n        previous = merged[-1]\n        if current[1] <= previous[1]:\n            previous[1] = max(previous[1], current[1])\n        else:\n            merged.append(current)\n    return merged",
+        "lines": [
+          8
+        ],
+        "change": "`0` changed to `1`",
+        "failure": "Failed: Expected [[1, 6], [8, 10], [15, 18]], but got [[1, 3], [2, 6], [8, 10], [15, 18]]. Test ran: {'func': 'merge_intervals', 'args': [[[1, 3], [2, 6], [8, 10], [15, 18]]], 'expected': [[1, 6], [8, 10], [15, 18]]}"
+      },
+      {
+        "code": "def merge_intervals(intervals):\n    if not intervals:\n        return []\n    intervals.sort(key=lambda x: x[0])\n    merged = [intervals[0]]\n    for current in intervals[2:]:\n        previous = merged[-1]\n        if current[0] <= previous[1]:\n            previous[1] = max(previous[1], current[1])\n        else:\n            merged.append(current)\n    return merged",
+        "lines": [
+          6
+        ],
+        "change": "`1` changed to `2`",
+        "failure": "Failed: Expected [[1, 6], [8, 10], [15, 18]], but got [[1, 3], [8, 10], [15, 18]]. Test ran: {'func': 'merge_intervals', 'args': [[[1, 3], [2, 6], [8, 10], [15, 18]]], 'expected': [[1, 6], [8, 10], [15, 18]]}"
+      },
+      {
+        "code": "def merge_intervals(intervals):\n    if not intervals:\n        return []\n    intervals.sort(key=lambda x: x[0])\n    merged = [intervals[-1]]\n    for current in intervals[1:]:\n        previous = merged[-1]\n        if current[0] <= previous[1]:\n            previous[1] = max(previous[1], current[1])\n        else:\n            merged.append(current)\n    return merged",
+        "lines": [
+          5
+        ],
+        "change": "`0` changed to `-1`",
+        "failure": "Failed: Expected [[1, 6], [8, 10], [15, 18]], but got [[15, 18]]. Test ran: {'func': 'merge_intervals', 'args': [[[1, 3], [2, 6], [8, 10], [15, 18]]], 'expected': [[1, 6], [8, 10], [15, 18]]}"
+      },
+      {
+        "code": "def merge_intervals(intervals):\n    if not intervals:\n        return []\n    intervals.sort(key=lambda x: x[0])\n    merged = [intervals[0]]\n    for current in intervals[1:]:\n        previous = merged[-1]\n        if current[0] <= previous[1]:\n            previous[1] = max(previous[1], current[0])\n        else:\n            merged.append(current)\n    return merged",
+        "lines": [
+          9
+        ],
+        "change": "`1` changed to `0`",
+        "failure": "Failed: Expected [[1, 6], [8, 10], [15, 18]], but got [[1, 3], [8, 10], [15, 18]]. Test ran: {'func': 'merge_intervals', 'args': [[[1, 3], [2, 6], [8, 10], [15, 18]]], 'expected': [[1, 6], [8, 10], [15, 18]]}"
+      },
+      {
+        "code": "def merge_intervals(intervals):\n    if not intervals:\n        return []\n    intervals.sort(key=lambda x: x[1])\n    merged = [intervals[0]]\n    for current in intervals[1:]:\n        previous = merged[-1]\n        if current[0] <= previous[1]:\n            previous[1] = max(previous[1], current[1])\n        else:\n            merged.append(current)\n    return merged",
+        "lines": [
+          4
+        ],
+        "change": "`0` changed to `1`",
+        "failure": "Failed: Expected [[1, 7]], but got [[2, 7]]. Test ran: {'func': 'merge_intervals', 'args': [[[1, 5], [2, 4], [3, 7]]], 'expected': [[1, 7]]}"
+      },
+      {
+        "code": "def merge_intervals(intervals):\n    if not intervals:\n        return []\n    intervals.sort(key=lambda x: x[-1])\n    merged = [intervals[0]]\n    for current in intervals[1:]:\n        previous = merged[-1]\n        if current[0] <= previous[1]:\n            previous[1] = max(previous[1], current[1])\n        else:\n            merged.append(current)\n    return merged",
+        "lines": [
+          4
+        ],
+        "change": "`0` changed to `-1`",
+        "failure": "Failed: Expected [[1, 7]], but got [[2, 7]]. Test ran: {'func': 'merge_intervals', 'args': [[[1, 5], [2, 4], [3, 7]]], 'expected': [[1, 7]]}"
+      },
+      {
+        "code": "def merge_intervals(intervals):\n    if not intervals:\n        return []\n    intervals.sort(key=lambda x: x[0])\n    merged = [intervals[0]]\n    for current in intervals[1:]:\n        previous = merged[-2]\n        if current[0] <= previous[1]:\n            previous[1] = max(previous[1], current[1])\n        else:\n            merged.append(current)\n    return merged",
+        "lines": [
+          7
+        ],
+        "change": "`-1` changed to `-2`",
+        "failure": "Error: IndexError. Test ran: {'func': 'merge_intervals', 'args': [[[1, 3], [2, 6], [8, 10], [15, 18]]], 'expected': [[1, 6], [8, 10], [15, 18]]}"
+      },
+      {
+        "code": "def merge_intervals(intervals):\n    if not intervals:\n        return []\n    intervals.sort(key=lambda x: x[0])\n    merged = [intervals[0]]\n    for current in intervals[1:]:\n        previous = merged[-1]\n        if current[0] > previous[1]:\n            previous[1] = max(previous[1], current[1])\n        else:\n            merged.append(current)\n    return merged",
+        "lines": [
+          8
+        ],
+        "change": "`<=` changed to `>`",
+        "failure": "Failed: Expected [[1, 6], [8, 10], [15, 18]], but got [[1, 3], [2, 18]]. Test ran: {'func': 'merge_intervals', 'args': [[[1, 3], [2, 6], [8, 10], [15, 18]]], 'expected': [[1, 6], [8, 10], [15, 18]]}"
+      },
+      {
+        "code": "def merge_intervals(intervals):\n    if not intervals:\n        return []\n    intervals.sort(key=lambda x: x[0])\n    merged = [intervals[0]]\n    for current in intervals[1:]:\n        previous = merged[-1]\n        if current[0] <= previous[1]:\n            previous[2] = max(previous[1], current[1])\n        else:\n            merged.append(current)\n    return merged",
+        "lines": [
+          9
+        ],
+        "change": "`1` changed to `2`",
+        "failure": "Error: IndexError. Test ran: {'func': 'merge_intervals', 'args': [[[1, 3], [2, 6], [8, 10], [15, 18]]], 'expected': [[1, 6], [8, 10], [15, 18]]}"
+      },
+      {
+        "code": "def merge_intervals(intervals):\n    if not intervals:\n        return []\n    intervals.sort(key=lambda x: x[0])\n    merged = [intervals[0]]\n    for current in intervals[1:]:\n        previous = merged[-1]\n        if current[0] <= previous[0]:\n            previous[1] = max(previous[1], current[1])\n        else:\n            merged.append(current)\n    return merged",
+        "lines": [
+          8
+        ],
+        "change": "`1` changed to `0`",
+        "failure": "Failed: Expected [[1, 6], [8, 10], [15, 18]], but got [[1, 3], [2, 6], [8, 10], [15, 18]]. Test ran: {'func': 'merge_intervals', 'args': [[[1, 3], [2, 6], [8, 10], [15, 18]]], 'expected': [[1, 6], [8, 10], [15, 18]]}"
+      }
+    ],
+    "bugs_for": "b9d959f25caa7428a1d2d446ad13f83c54a0659c2a068bea11eca3ece76b040e"
+  },
+  {
+    "func": "is_balanced",
+    "signature": "is_balanced(s)",
+    "description": "returns True if every bracket in the string s ('()', '[]' and '{}') is closed by the matching bracket in the correct order, otherwise False; other characters are ignored",
+    "code": "def is_balanced(s):\n    stack = []\n    pairs = {')': '(', ']': '[', '}': '{'}\n    for char in s:\n        if char in '([{':\n            stack.append(char)\n        elif char in ')]}':\n            if not stack:\n                return False\n            top = stack.pop()\n            if top != pairs[char]:\n                return False\n    return len(stack) == 0",
+    "tests": [
+      {
+        "func": "is_balanced",
+        "args": [
+          ""
+        ],
+        "expected": true
+      },
+      {
+        "func": "is_balanced",
+        "args": [
+          "()"
+        ],
+        "expected": true
+      },
+      {
+        "func": "is_balanced",
+        "args": [
+          "()[]{}"
+        ],
+        "expected": true
+      },
+      {
+        "func": "is_balanced",
+        "args": [
+          "([{}])"
+        ],
+        "expected": true
+      },
+      {
+        "func": "is_balanced",
+        "args": [
+          "(]"
+        ],
+        "expected": false
+      },
+      {
+        "func": "is_balanced",
+        "args": [
+          "([)]"
+        ],
+        "expected": false
+      },
+      {
+        "func": "is_balanced",
+        "args": [
+          "("
+        ],
+        "expected": false
+      },
+      {
+        "func": "is_balanced",
+        "args": [
+          "]"
+        ],
+        "expected": false
+      },
+      {
+        "func": "is_balanced",
+        "args": [
+          "a(b)c[d]{e}f"
+        ],
+        "expected": true
+      },
+      {
+        "func": "is_balanced",
+        "args": [
+          "hello world 123 !@#"
+        ],
+        "expected": true
+      },
+      {
+        "func": "is_balanced",
+        "args": [
+          "((({[[({[]})]]})))"
+        ],
+        "expected": true
+      },
+      {
+        "func": "is_balanced",
+        "args": [
+          "{[(])}"
+        ],
+        "expected": false
+      }
+    ],
+    "bugs": [
+      {
+        "code": "def is_balanced(s):\n    stack = []\n    pairs = {')': '(', ']': '[', '}': '{'}\n    for char in s:\n        if char in '([{':\n            stack.append(char)\n        elif char in ')]}':\n            if not stack:\n                return True\n            top = stack.pop()\n            if top != pairs[char]:\n                return False\n    return len(stack) == 0",
+        "lines": [
+          9
+        ],
+        "change": "`False` changed to `True`",
+        "failure": "Failed: Expected False, but got True. Test ran: {'func': 'is_balanced', 'args': [']'], 'expected': False}"
+      },
+      {
+        "code": "def is_balanced(s):\n    stack = []\n    pairs = {')': '(', ']': '[', '}': '{'}\n    for char in s:\n        if char in '([{':\n            stack.append(char)\n        elif char in ')]}':\n            if stack:\n                return False\n            top = stack.pop()\n            if top != pairs[char]:\n                return False\n    return len(stack) == 0",
+        "lines": [
+          8
+        ],
+        "change": "`not` removed",
+        "failure": "Failed: Expected True, but got False. Test ran: {'func': 'is_balanced', 'args': ['()'], 'expected': True}"
+      },
+      {
+        "code": "def is_balanced(s):\n    stack = []\n    pairs = {')': '(', ']': '[', '}': '{'}\n    for char in s:\n        if char not in '([{':\n            stack.append(char)\n        elif char in ')]}':\n            if not stack:\n                return False\n            top = stack.pop()\n            if top != pairs[char]:\n                return False\n    return len(stack) == 0",
+        "lines": [
+          5
+        ],
+        "change": "`in` changed to `not in`",
+        "failure": "Failed: Expected True, but got False. Test ran: {'func': 'is_balanced', 'args': ['()'], 'expected': True}"
+      },
+      {
+        "code": "def is_balanced(s):\n    stack = []\n    pairs = {')': '(', ']': '[', '}': '{'}\n    for char in s:\n        if char in '([{':\n            stack.append(char)\n        elif char in ')]}':\n            if not stack:\n                return False\n            top = stack.pop()\n            if top != pairs[char]:\n                return False\n    return len(stack) == -1",
+        "lines": [
+          13
+        ],
+        "change": "`0` changed to `-1`",
+        "failure": "Failed: Expected True, but got False. Test ran: {'func': 'is_balanced', 'args': [''], 'expected': True}"
+      },
+      {
+        "code": "def is_balanced(s):\n    stack = []\n    pairs = {')': '(', ']': '[', '}': '{'}\n    for char in s:\n        if char in '([{':\n            stack.append(char)\n        elif char not in ')]}':\n            if not stack:\n                return False\n            top = stack.pop()\n            if top != pairs[char]:\n                return False\n    return len(stack) == 0",
+        "lines": [
+          7
+        ],
+        "change": "`in` changed to `not in`",
+        "failure": "Failed: Expected True, but got False. Test ran: {'func': 'is_balanced', 'args': ['()'], 'expected': True}"
+      },
+      {
+        "code": "def is_balanced(s):\n    stack = []\n    pairs = {')': '(', ']': '[', '}': '{'}\n    for char in s:\n        if char in '([{':\n            stack.append(char)\n        elif char in ')]}':\n            if not stack:\n                return False\n            top = stack.pop()\n            if top != pairs[char]:\n                return False\n    return len(stack) == 1",
+        "lines": [
+          13
+        ],
+        "change": "`0` changed to `1`",
+        "failure": "Failed: Expected True, but got False. Test ran: {'func': 'is_balanced', 'args': [''], 'expected': True}"
+      },
+      {
+        "code": "def is_balanced(s):\n    stack = []\n    pairs = {')': '(', ']': '[', '}': '{'}\n    for char in s:\n        if char in '([{':\n            stack.append(char)\n        elif char in ')]}':\n            if not stack:\n                return False\n            top = stack.pop()\n            if top != pairs[char]:\n                return False\n    return len(stack) != 0",
+        "lines": [
+          13
+        ],
+        "change": "`==` changed to `!=`",
+        "failure": "Failed: Expected True, but got False. Test ran: {'func': 'is_balanced', 'args': [''], 'expected': True}"
+      },
+      {
+        "code": "def is_balanced(s):\n    stack = []\n    pairs = {')': '(', ']': '[', '}': '{'}\n    for char in s:\n        if char in '([{':\n            stack.append(char)\n        elif char in ')]}':\n            if not stack:\n                return False\n            top = stack.pop()\n            if top != pairs[char]:\n                return True\n    return len(stack) == 0",
+        "lines": [
+          12
+        ],
+        "change": "`False` changed to `True`",
+        "failure": "Failed: Expected False, but got True. Test ran: {'func': 'is_balanced', 'args': ['(]'], 'expected': False}"
+      },
+      {
+        "code": "def is_balanced(s):\n    stack = []\n    pairs = {')': '(', ']': '[', '}': '{'}\n    for char in s:\n        if char in '([{':\n            stack.append(char)\n        elif char in ')]}':\n            if not stack:\n                return False\n            top = stack.pop()\n            if top == pairs[char]:\n                return False\n    return len(stack) == 0",
+        "lines": [
+          11
+        ],
+        "change": "`!=` changed to `==`",
+        "failure": "Failed: Expected True, but got False. Test ran: {'func': 'is_balanced', 'args': ['()'], 'expected': True}"
+      }
+    ],
+    "bugs_for": "afe8cbe528faa6ba5f3e3cf050d3c8e3be3219d5a0f176677435d6dfdeacee5b"
+  },
+  {
+    "func": "roman_to_int",
+    "signature": "roman_to_int(s)",
+    "description": "converts a valid Roman numeral string s (using I, V, X, L, C, D, M and subtractive forms such as IV and CM) to an integer",
+    "code": "def roman_to_int(s):\n    values = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000}\n    total = 0\n    prev = 0\n    for char in reversed(s):\n        curr = values[char]\n        if curr < prev:\n            total -= curr\n        else:\n            total += curr\n        prev = curr\n    return total",
+    "tests": [
+      {
+        "func": "roman_to_int",
+        "args": [
+          "I"
+        ],
+        "expected": 1
+      },
+      {
+        "func": "roman_to_int",
+        "args": [
+          "III"
+        ],
+        "expected": 3
+      },
+      {
+        "func": "roman_to_int",
+        "args": [
+          "IV"
+        ],
+        "expected": 4
+      },
+      {
+        "func": "roman_to_int",
+        "args": [
+          "VI"
+        ],
+        "expected": 6
+      },
+      {
+        "func": "roman_to_int",
+        "args": [
+          "IX"
+        ],
+        "expected": 9
+      },
+      {
+        "func": "roman_to_int",
+        "args": [
+          "LVIII"
+        ],
+        "expected": 58
+      },
+      {
+        "func": "roman_to_int",
+        "args": [
+          "MCMXCIV"
+        ],
+        "expected": 1994
+      },
+      {
+        "func": "roman_to_int",
+        "args": [
+          "MMMCMXCIX"
+        ],
+        "expected": 3999
+      },
+      {
+        "func": "roman_to_int",
+        "args": [
+          "XII"
+        ],
+        "expected": 12
+      },
+      {
+        "func": "roman_to_int",
+        "args": [
+          "XCVIII"
+        ],
+        "expected": 98
+      }
+    ],
+    "bugs": [
+      {
+        "code": "def roman_to_int(s):\n    values = {'I': 1, 'V': 5, 'X': 9, 'L': 50, 'C': 100, 'D': 500, 'M': 1000}\n    total = 0\n    prev = 0\n    for char in reversed(s):\n        curr = values[char]\n        if curr < prev:\n            total -= curr\n        else:\n            total += curr\n        prev = curr\n    return total",
+        "lines": [
+          2
+        ],
+        "change": "`10` changed to `9`",
+        "failure": "Failed: Expected 9, but got 8. Test ran: {'func': 'roman_to_int', 'args': ['IX'], 'expected': 9}"
+      },
+      {
+        "code": "def roman_to_int(s):\n    values = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000}\n    total = 0\n    prev = 0\n    for char in reversed(s):\n        curr = values[char]\n        if curr < prev:\n            total += curr\n        else:\n            total += curr\n        prev = curr\n    return total",
+        "lines": [
+          8
+        ],
+        "change": "`-=` changed to `+=`",
+        "failure": "Failed: Expected 4, but got 6. Test ran: {'func': 'roman_to_int', 'args': ['IV'], 'expected': 4}"
+      },
+      {
+        "code": "def roman_to_int(s):\n    values = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 999}\n    total = 0\n    prev = 0\n    for char in reversed(s):\n        curr = values[char]\n        if curr < prev:\n            total -= curr\n        else:\n            total += curr\n        prev = curr\n    return total",
+        "lines": [
+          2
+        ],
+        "change": "`1000` changed to `999`",
+        "failure": "Failed: Expected 1994, but got 1992. Test ran: {'func': 'roman_to_int', 'args': ['MCMXCIV'], 'expected': 1994}"
+      },
+      {
+        "code": "def roman_to_int(s):\n    values = {'I': 0, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000}\n    total = 0\n    prev = 0\n    for char in reversed(s):\n        curr = values[char]\n        if curr < prev:\n            total -= curr\n        else:\n            total += curr\n        prev = curr\n    return total",
+        "lines": [
+          2
+        ],
+        "change": "`1` changed to `0`",
+        "failure": "Failed: Expected 1, but got 0. Test ran: {'func': 'roman_to_int', 'args': ['I'], 'expected': 1}"
+      },
+      {
+        "code": "def roman_to_int(s):\n    values = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000}\n    total = 1\n    prev = 0\n    for char in reversed(s):\n        curr = values[char]\n        if curr < prev:\n            total -= curr\n        else:\n            total += curr\n        prev = curr\n    return total",
+        "lines": [
+          3
+        ],
+        "change": "`0` changed to `1`",
+        "failure": "Failed: Expected 1, but got 2. Test ran: {'func': 'roman_to_int', 'args': ['I'], 'expected': 1}"
+      },
+      {
+        "code": "def roman_to_int(s):\n    values = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000}\n    total = 0\n    prev = 0\n    for char in reversed(s):\n        curr = values[char]\n        if curr <= prev:\n            total -= curr\n        else:\n            total += curr\n        prev = curr\n    return total",
+        "lines": [
+          7
+        ],
+        "change": "`<` changed to `<=`",
+        "failure": "Failed: Expected 3, but got -1. Test ran: {'func': 'roman_to_int', 'args': ['III'], 'expected': 3}"
+      },
+      {
+        "code": "def roman_to_int(s):\n    values = {'I': 1, 'V': 5, 'X': 10, 'L': 51, 'C': 100, 'D': 500, 'M': 1000}\n    total = 0\n    prev = 0\n    for char in reversed(s):\n        curr = values[char]\n        if curr < prev:\n            total -= curr\n        else:\n            total += curr\n        prev = curr\n    return total",
+        "lines": [
+          2
+        ],
+        "change": "`50` changed to `51`",
+        "failure": "Failed: Expected 58, but got 59. Test ran: {'func': 'roman_to_int', 'args': ['LVIII'], 'expected': 58}"
+      },
+      {
+        "code": "def roman_to_int(s):\n    values = {'I': 1, 'V': 5, 'X': 11, 'L': 50, 'C': 100, 'D': 500, 'M': 1000}\n    total = 0\n    prev = 0\n    for char in reversed(s):\n        curr = values[char]\n        if curr < prev:\n            total -= curr\n        else:\n            total += curr\n        prev = curr\n    return total",
+        "lines": [
+          2
+        ],
+        "change": "`10` changed to `11`",
+        "failure": "Failed: Expected 9, but got 10. Test ran: {'func': 'roman_to_int', 'args': ['IX'], 'expected': 9}"
+      },
+      {
+        "code": "def roman_to_int(s):\n    values = {'I': 2, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000}\n    total = 0\n    prev = 0\n    for char in reversed(s):\n        curr = values[char]\n        if curr < prev:\n            total -= curr\n        else:\n            total += curr\n        prev = curr\n    return total",
+        "lines": [
+          2
+        ],
+        "change": "`1` changed to `2`",
+        "failure": "Failed: Expected 1, but got 2. Test ran: {'func': 'roman_to_int', 'args': ['I'], 'expected': 1}"
+      },
+      {
+        "code": "def roman_to_int(s):\n    values = {'I': 1, 'V': 6, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000}\n    total = 0\n    prev = 0\n    for char in reversed(s):\n        curr = values[char]\n        if curr < prev:\n            total -= curr\n        else:\n            total += curr\n        prev = curr\n    return total",
+        "lines": [
+          2
+        ],
+        "change": "`5` changed to `6`",
+        "failure": "Failed: Expected 4, but got 5. Test ran: {'func': 'roman_to_int', 'args': ['IV'], 'expected': 4}"
+      },
+      {
+        "code": "def roman_to_int(s):\n    values = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000}\n    total = 0\n    prev = 0\n    for char in reversed(s):\n        curr = values[char]\n        if curr >= prev:\n            total -= curr\n        else:\n            total += curr\n        prev = curr\n    return total",
+        "lines": [
+          7
+        ],
+        "change": "`<` changed to `>=`",
+        "failure": "Failed: Expected 1, but got -1. Test ran: {'func': 'roman_to_int', 'args': ['I'], 'expected': 1}"
+      },
+      {
+        "code": "def roman_to_int(s):\n    values = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1001}\n    total = 0\n    prev = 0\n    for char in reversed(s):\n        curr = values[char]\n        if curr < prev:\n            total -= curr\n        else:\n            total += curr\n        prev = curr\n    return total",
+        "lines": [
+          2
+        ],
+        "change": "`1000` changed to `1001`",
+        "failure": "Failed: Expected 1994, but got 1996. Test ran: {'func': 'roman_to_int', 'args': ['MCMXCIV'], 'expected': 1994}"
+      },
+      {
+        "code": "def roman_to_int(s):\n    values = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 99, 'D': 500, 'M': 1000}\n    total = 0\n    prev = 0\n    for char in reversed(s):\n        curr = values[char]\n        if curr < prev:\n            total -= curr\n        else:\n            total += curr\n        prev = curr\n    return total",
+        "lines": [
+          2
+        ],
+        "change": "`100` changed to `99`",
+        "failure": "Failed: Expected 98, but got 97. Test ran: {'func': 'roman_to_int', 'args': ['XCVIII'], 'expected': 98}"
+      },
+      {
+        "code": "def roman_to_int(s):\n    values = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000}\n    total = 0\n    prev = 0\n    for char in reversed(s):\n        curr = values[char]\n        if curr < prev:\n            total -= curr\n        else:\n            total -= curr\n        prev = curr\n    return total",
+        "lines": [
+          10
+        ],
+        "change": "`+=` changed to `-=`",
+        "failure": "Failed: Expected 1, but got -1. Test ran: {'func': 'roman_to_int', 'args': ['I'], 'expected': 1}"
+      },
+      {
+        "code": "def roman_to_int(s):\n    values = {'I': 1, 'V': 4, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000}\n    total = 0\n    prev = 0\n    for char in reversed(s):\n        curr = values[char]\n        if curr < prev:\n            total -= curr\n        else:\n            total += curr\n        prev = curr\n    return total",
+        "lines": [
+          2
+        ],
+        "change": "`5` changed to `4`",
+        "failure": "Failed: Expected 4, but got 3. Test ran: {'func': 'roman_to_int', 'args': ['IV'], 'expected': 4}"
+      },
+      {
+        "code": "def roman_to_int(s):\n    values = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000}\n    total = -1\n    prev = 0\n    for char in reversed(s):\n        curr = values[char]\n        if curr < prev:\n            total -= curr\n        else:\n            total += curr\n        prev = curr\n    return total",
+        "lines": [
+          3
+        ],
+        "change": "`0` changed to `-1`",
+        "failure": "Failed: Expected 1, but got 0. Test ran: {'func': 'roman_to_int', 'args': ['I'], 'expected': 1}"
+      },
+      {
+        "code": "def roman_to_int(s):\n    values = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 101, 'D': 500, 'M': 1000}\n    total = 0\n    prev = 0\n    for char in reversed(s):\n        curr = values[char]\n        if curr < prev:\n            total -= curr\n        else:\n            total += curr\n        prev = curr\n    return total",
+        "lines": [
+          2
+        ],
+        "change": "`100` changed to `101`",
+        "failure": "Failed: Expected 98, but got 99. Test ran: {'func': 'roman_to_int', 'args': ['XCVIII'], 'expected': 98}"
+      },
+      {
+        "code": "def roman_to_int(s):\n    values = {'I': 1, 'V': 5, 'X': 10, 'L': 49, 'C': 100, 'D': 500, 'M': 1000}\n    total = 0\n    prev = 0\n    for char in reversed(s):\n        curr = values[char]\n        if curr < prev:\n            total -= curr\n        else:\n            total += curr\n        prev = curr\n    return total",
+        "lines": [
+          2
+        ],
+        "change": "`50` changed to `49`",
+        "failure": "Failed: Expected 58, but got 57. Test ran: {'func': 'roman_to_int', 'args': ['LVIII'], 'expected': 58}"
+      }
+    ],
+    "bugs_for": "ff256344862c49e4a39e69d4fddecba37a7abf77592022a1672a2a0e8384fdfd"
+  },
+  {
+    "func": "flatten",
+    "signature": "flatten(items)",
+    "description": "returns a flat list with all the values from items, where items is a list that may contain nested lists at any depth, keeping the original order",
+    "code": "def flatten(items):\n    result = []\n    for item in items:\n        if isinstance(item, list):\n            for sub_item in flatten(item):\n                result.append(sub_item)\n        else:\n            result.append(item)\n    return result",
+    "tests": [
+      {
+        "func": "flatten",
+        "args": [
+          []
+        ],
+        "expected": []
+      },
+      {
+        "func": "flatten",
+        "args": [
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "expected": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "func": "flatten",
+        "args": [
+          [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ],
+            5
+          ]
+        ],
+        "expected": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "func": "flatten",
+        "args": [
+          [
+            1,
+            [
+              2,
+              [
+                3,
+                [
+                  4,
+                  5
+                ]
+              ]
+            ],
+            6
+          ]
+        ],
+        "expected": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "func": "flatten",
+        "args": [
+          [
+            [],
+            [
+              []
+            ],
+            [
+              [],
+              []
+            ]
+          ]
+        ],
+        "expected": []
+      },
+      {
+        "func": "flatten",
+        "args": [
+          [
+            -1,
+            [
+              -2,
+              [
+                -3
+              ]
+            ],
+            0,
+            [
+              1,
+              2
+            ]
+          ]
+        ],
+        "expected": [
+          -1,
+          -2,
+          -3,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "func": "flatten",
+        "args": [
+          [
+            "a",
+            [
+              "b",
+              [
+                "c"
+              ]
+            ],
+            "d"
+          ]
+        ],
+        "expected": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
+      },
+      {
+        "func": "flatten",
+        "args": [
+          [
+            1,
+            [
+              null,
+              [
+                true,
+                false
+              ]
+            ],
+            "test"
+          ]
+        ],
+        "expected": [
+          1,
+          null,
+          true,
+          false,
+          "test"
+        ]
+      },
+      {
+        "func": "flatten",
+        "args": [
+          [
+            [
+              []
+            ]
+          ]
+        ],
+        "expected": []
+      },
+      {
+        "func": "flatten",
+        "args": [
+          [
+            1,
+            2,
+            [
+              3,
+              4,
+              [
+                5,
+                6,
+                [
+                  7,
+                  8,
+                  [
+                    9,
+                    10
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        "expected": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      }
+    ],
+    "bugs": [
+      {
+        "code": "def flatten(items):\n    result = []\n    for item in items:\n        if not isinstance(item, list):\n            for sub_item in flatten(item):\n                result.append(sub_item)\n        else:\n            result.append(item)\n    return result",
+        "lines": [
+          4
+        ],
+        "change": "condition negated with `not`",
+        "failure": "Error: TypeError. Test ran: {'func': 'flatten', 'args': [[1, 2, 3]], 'expected': [1, 2, 3]}"
+      }
+    ],
+    "bugs_for": "b6023ddb832ea6caf58714cf1545943f5cecfcc2b36dd26dc56ee4907bf93f5b"
+  },
+  {
+    "func": "word_frequency",
+    "signature": "word_frequency(text)",
+    "description": "returns a dictionary mapping each lowercase word in text to the number of times it appears, where words are separated by whitespace and comparison is case-insensitive",
+    "code": "def word_frequency(text):\n    freq = {}\n    cleaned = text.lower()\n    words = cleaned.split()\n    for word in words:\n        if word in freq:\n            freq[word] += 1\n        else:\n            freq[word] = 1\n    return freq",
+    "tests": [
+      {
+        "func": "word_frequency",
+        "args": [
+          "hello world hello"
+        ],
+        "expected": {
+          "hello": 2,
+          "world": 1
+        }
+      },
+      {
+        "func": "word_frequency",
+        "args": [
+          "  hello   world  "
+        ],
+        "expected": {
+          "hello": 1,
+          "world": 1
+        }
+      },
+      {
+        "func": "word_frequency",
+        "args": [
+          "Hello hElLo HELLO"
+        ],
+        "expected": {
+          "hello": 3
+        }
+      },
+      {
+        "func": "word_frequency",
+        "args": [
+          ""
+        ],
+        "expected": {}
+      },
+      {
+        "func": "word_frequency",
+        "args": [
+          "   "
+        ],
+        "expected": {}
+      },
+      {
+        "func": "word_frequency",
+        "args": [
+          "one"
+        ],
+        "expected": {
+          "one": 1
+        }
+      },
+      {
+        "func": "word_frequency",
+        "args": [
+          "apple banana apple cherry banana apple"
+        ],
+        "expected": {
+          "apple": 3,
+          "banana": 2,
+          "cherry": 1
+        }
+      },
+      {
+        "func": "word_frequency",
+        "args": [
+          "Word word wOrD"
+        ],
+        "expected": {
+          "word": 3
+        }
+      },
+      {
+        "func": "word_frequency",
+        "args": [
+          "test\nstring\ttab"
+        ],
+        "expected": {
+          "test": 1,
+          "string": 1,
+          "tab": 1
+        }
+      },
+      {
+        "func": "word_frequency",
+        "args": [
+          "a a a a a"
+        ],
+        "expected": {
+          "a": 5
+        }
+      },
+      {
+        "func": "word_frequency",
+        "args": [
+          "Don't stop don't"
+        ],
+        "expected": {
+          "don't": 2,
+          "stop": 1
+        }
+      },
+      {
+        "func": "word_frequency",
+        "args": [
+          "hi, hi C++ c"
+        ],
+        "expected": {
+          "hi,": 1,
+          "hi": 1,
+          "c++": 1,
+          "c": 1
+        }
+      },
+      {
+        "func": "word_frequency",
+        "args": [
+          "- !"
+        ],
+        "expected": {
+          "-": 1,
+          "!": 1
+        }
+      }
+    ],
+    "bugs": [
+      {
+        "code": "def word_frequency(text):\n    freq = {}\n    cleaned = text.lower()\n    words = cleaned.split()\n    for word in words:\n        if word in freq:\n            freq[word] += 1\n        else:\n            freq[word] = 2\n    return freq",
+        "lines": [
+          9
+        ],
+        "change": "`1` changed to `2`",
+        "failure": "Failed: Expected {'hello': 2, 'world': 1}, but got {'hello': 3, 'world': 2}. Test ran: {'func': 'word_frequency', 'args': ['hello world hello'], 'expected': {'hello': 2, 'world': 1}}"
+      },
+      {
+        "code": "def word_frequency(text):\n    freq = {}\n    cleaned = text.lower()\n    words = cleaned.split()\n    for word in words:\n        if word in freq:\n            freq[word] += 2\n        else:\n            freq[word] = 1\n    return freq",
+        "lines": [
+          7
+        ],
+        "change": "`1` changed to `2`",
+        "failure": "Failed: Expected {'hello': 2, 'world': 1}, but got {'hello': 3, 'world': 1}. Test ran: {'func': 'word_frequency', 'args': ['hello world hello'], 'expected': {'hello': 2, 'world': 1}}"
+      },
+      {
+        "code": "def word_frequency(text):\n    freq = {}\n    cleaned = text.lower()\n    words = cleaned.split()\n    for word in words:\n        if word in freq:\n            freq[word] -= 1\n        else:\n            freq[word] = 1\n    return freq",
+        "lines": [
+          7
+        ],
+        "change": "`+=` changed to `-=`",
+        "failure": "Failed: Expected {'hello': 2, 'world': 1}, but got {'hello': 0, 'world': 1}. Test ran: {'func': 'word_frequency', 'args': ['hello world hello'], 'expected': {'hello': 2, 'world': 1}}"
+      },
+      {
+        "code": "def word_frequency(text):\n    freq = {}\n    cleaned = text.lower()\n    words = cleaned.split()\n    for word in words:\n        if word not in freq:\n            freq[word] += 1\n        else:\n            freq[word] = 1\n    return freq",
+        "lines": [
+          6
+        ],
+        "change": "`in` changed to `not in`",
+        "failure": "Error: KeyError. Test ran: {'func': 'word_frequency', 'args': ['hello world hello'], 'expected': {'hello': 2, 'world': 1}}"
+      },
+      {
+        "code": "def word_frequency(text):\n    freq = {}\n    cleaned = text.lower()\n    words = cleaned.split()\n    for word in words:\n        if word in freq:\n            freq[word] += 1\n        else:\n            freq[word] = 0\n    return freq",
+        "lines": [
+          9
+        ],
+        "change": "`1` changed to `0`",
+        "failure": "Failed: Expected {'hello': 2, 'world': 1}, but got {'hello': 1, 'world': 0}. Test ran: {'func': 'word_frequency', 'args': ['hello world hello'], 'expected': {'hello': 2, 'world': 1}}"
+      }
+    ],
+    "bugs_for": "827cad6e46f96730266809be63c5955bc834854daea64b89a855bb17ff9c6fca"
+  }
+]

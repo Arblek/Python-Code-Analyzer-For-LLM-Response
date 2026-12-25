@@ -1,5 +1,5 @@
-from gemini_response import get_gemini_response
 import re
+import textwrap
 
 # A whole fenced block: the opening fence (with an optional language tag) and the
 # closing fence must each start a line. Matching blocks whole means the closing
@@ -10,11 +10,12 @@ CODE_BLOCK = re.compile(
 )
 PYTHON_TAGS = {"", "python", "py"}
 
-def extract_python_code_from_response(prompt: str):
-    response = get_gemini_response(prompt)
-
-    # Only the first Python (or untagged) block is checked, in case the model offers several alternatives
-    for match in CODE_BLOCK.finditer(response):
+def extract_python_code(text: str) -> str | None:
+    """Return the first Python (or untagged) code block in the text, or None."""
+    # Only the first one is used, in case the model offers several alternatives
+    for match in CODE_BLOCK.finditer(text):
         if match.group(1).lower() in PYTHON_TAGS:
-            return match.group(2)
+            # A block inside a list item is indented as a whole. dedent needs "\n" line
+            # endings, or blank "\r\n" lines stop it from finding the indentation.
+            return textwrap.dedent(match.group(2).replace("\r\n", "\n"))
     return None

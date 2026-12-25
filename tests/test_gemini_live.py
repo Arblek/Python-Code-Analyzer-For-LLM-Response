@@ -11,7 +11,7 @@ import os
 
 import pytest
 
-from code_parser import extract_python_code_from_response
+from code_parser import extract_python_code
 from gemini_response import get_gemini_response
 
 pytestmark = [
@@ -28,10 +28,10 @@ def test_real_api_returns_text():
 
 
 def test_real_api_code_can_be_extracted_and_parsed():
-    code = extract_python_code_from_response(
+    code = extract_python_code(get_gemini_response(
         "Write a Python function add(a, b) that returns a + b. "
         "Reply with only the code in a ```python fenced block."
-    )
+    ))
     assert code is not None, "no Python code block found in the real response"
     tree = ast.parse(code)
     assert any(isinstance(node, ast.FunctionDef) and node.name == "add" for node in ast.walk(tree))
